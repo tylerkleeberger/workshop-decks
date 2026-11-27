@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekindling the Feast of St. Nicholas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c1117;
+    --fg: #e8e3d8;
+    --accent: #c08157;
+    --muted: #7a8190;
+    --divider: #1f242c;
+    --serif: 'Charter', 'Georgia', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: var(--serif); background: var(--bg); color: var(--fg); overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+  .deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .slide { display: none; width: 100%; height: 100%; padding: 7vh 8vw; flex-direction: column; justify-content: center; align-items: center; text-align: center; animation: fadeIn 0.4s ease; }
+  .slide.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide h1 { font-family: var(--sans); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 200; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 1.5rem; }
+  .slide h1 em { color: var(--accent); font-style: italic; font-weight: 300; }
+  .slide h2 { font-family: var(--sans); font-size: clamp(1.8rem, 3.8vw, 2.9rem); font-weight: 200; line-height: 1.1; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; }
+  .slide .subtitle { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.2vw, 1.85rem); color: var(--muted); max-width: 50ch; margin-top: 0.5rem; }
+  .slide .question { font-family: var(--serif); font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-style: italic; line-height: 1.25; max-width: 24ch; color: var(--fg); }
+  .slide .pull-quote { font-family: var(--serif); font-size: clamp(1.6rem, 2.9vw, 2.45rem); line-height: 1.5; max-width: 42ch; text-align: left; border-left: 3px solid var(--accent); padding: 1rem 0 1rem 2rem; font-style: italic; }
+  .slide .pull-quote .citation { display: block; margin-top: 1rem; font-style: normal; color: var(--muted); font-size: 0.7em; letter-spacing: 0.05em; }
+  .slide ul { list-style: none; text-align: left; max-width: 38ch; width: 100%; }
+  .slide ul li { font-family: var(--sans); font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 300; line-height: 1.4; padding: 0.55rem 0; border-bottom: 1px solid var(--divider); }
+  .slide ul li:last-child { border-bottom: none; }
+  .slide ul li strong { color: var(--accent); font-weight: 500; }
+  .slide ul li em { color: var(--muted); font-style: italic; }
+  .slide ol { list-style: none; counter-reset: list-counter; text-align: left; max-width: 42ch; }
+  .slide ol li { counter-increment: list-counter; font-family: var(--sans); font-size: clamp(1.25rem, 2.3vw, 1.95rem); font-weight: 300; line-height: 1.45; padding: 0.6rem 0 0.6rem 2.5rem; position: relative; border-bottom: 1px solid var(--divider); }
+  .slide ol li:last-child { border-bottom: none; }
+  .slide ol li::before { content: counter(list-counter); position: absolute; left: 0; font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.2em; }
+  .slide ol li strong { color: var(--fg); font-weight: 500; }
+  .slide ol li em { color: var(--muted); font-style: italic; }
+  .slide .kicker { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 2.8vw, 2.35rem); line-height: 1.4; max-width: 36ch; color: var(--accent); }
+  .slide .benediction { font-family: var(--serif); font-size: clamp(1.6rem, 2.9vw, 2.45rem); line-height: 1.65; max-width: 38ch; text-align: center; }
+  .slide .benediction em { color: var(--accent); }
+  .slide .landed { font-family: var(--sans); font-weight: 300; font-size: clamp(2.3rem, 4.4vw, 3.6rem); color: var(--accent); letter-spacing: -0.01em; margin-top: 2rem; }
+  .slide aside.notes, .slide aside.reader { display: none; }
+
+  .chrome { position: fixed; bottom: 0; left: 0; right: 0; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; z-index: 60; }
+  body.chrome-visible .chrome { opacity: 1; pointer-events: auto; }
+  .chrome button { background: transparent; border: 1px solid var(--divider); color: var(--muted); padding: 0.5rem 0.85rem; font-family: inherit; font-size: inherit; cursor: pointer; border-radius: 3px; margin-left: 0.5rem; }
+  .chrome button:hover { color: var(--fg); border-color: var(--accent); }
+  .progress-bar { position: fixed; bottom: 0; left: 0; height: 2px; background: var(--accent); transition: width 0.3s ease; z-index: 100; }
+
+  .edge-nav { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.04); border: 1px solid var(--divider); color: var(--muted); width: 48px; height: 48px; font-size: 1.3rem; cursor: pointer; opacity: 0; transition: opacity 0.3s ease, background 0.2s ease; z-index: 50; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .edge-prev { left: 1.25rem; }
+  .edge-next { right: 1.25rem; }
+  body.chrome-visible .edge-nav { opacity: 0.6; }
+  body.chrome-visible .edge-nav:hover { opacity: 1; color: var(--fg); background: rgba(255,255,255,0.08); border-color: var(--accent); }
+
+  body.embed-mode .chrome, body.embed-mode .progress-bar, body.embed-mode .edge-nav { display: none !important; }
+
+  body.presenter-mode { overflow: hidden; background: #0a0e13; }
+  body.presenter-mode .deck, body.presenter-mode .chrome, body.presenter-mode .progress-bar, body.presenter-mode .edge-nav { display: none; }
+  body.presenter-mode .presenter-view { display: grid; }
+
+  .presenter-view { display: none; height: 100vh; width: 100vw; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; grid-template-areas: "slide notes" "bar bar"; gap: 0; }
+  .presenter-slide-wrap { grid-area: slide; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; padding: 1.5rem; overflow: hidden; border-right: 1px solid var(--divider); gap: 1rem; }
+  .presenter-current { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .presenter-current iframe { width: 100%; aspect-ratio: 16 / 9; max-height: 100%; border: none; background: var(--bg); box-shadow: 0 0 0 1px var(--divider), 0 8px 24px rgba(0,0,0,0.4); }
+  .presenter-next { flex: 0 0 auto; width: 100%; display: flex; align-items: center; gap: 0.85rem; opacity: 0.8; }
+  .presenter-next .next-label { font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .presenter-next-frame-wrap { position: relative; width: 320px; height: 180px; flex: 0 0 auto; overflow: hidden; box-shadow: 0 0 0 1px var(--divider); }
+  .presenter-next-frame-wrap iframe { width: 1280px; height: 720px; border: none; background: var(--bg); transform: scale(0.25); transform-origin: top left; display: block; }
+  .presenter-next-end { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: #0a0e13; color: var(--muted); font-family: var(--sans); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 0 0 1px var(--divider); }
+  .presenter-next.at-end .presenter-next-end { display: flex; }
+
+  .presenter-notes { grid-area: notes; padding: 1.5rem 2rem; overflow-y: auto; background: #11161d; font-family: var(--serif); font-size: 0.92rem; line-height: 1.55; color: var(--fg); }
+
+  .presenter-notes table.cue-table { width: 100%; border-collapse: collapse; margin-bottom: 0.75rem; }
+  .presenter-notes table.cue-table td { padding: 0.4rem 0; vertical-align: top; border-bottom: 1px solid var(--divider); }
+  .presenter-notes table.cue-table tr:last-child td { border-bottom: none; }
+  .presenter-notes table.cue-table td.cue { font-family: var(--sans); font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; padding-right: 1rem; white-space: nowrap; width: 1%; }
+  .presenter-notes table.cue-table td.detail { color: var(--fg); }
+  .presenter-notes table.cue-table td.detail em { color: var(--muted); font-style: italic; }
+  .presenter-notes table.cue-table td.detail strong { color: var(--accent); font-weight: 600; }
+  .presenter-notes table.cue-table td.detail .arrow { color: var(--muted); font-family: var(--sans); margin: 0 0.35rem; }
+
+  /* Sub-detail block — indented optional context under any cue row */
+  .presenter-notes table.cue-table td.detail .more {
+    margin-top: 0.45rem;
+    padding: 0.35rem 0 0.35rem 0.85rem;
+    border-left: 2px solid var(--divider);
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+    font-family: var(--serif);
+  }
+  .presenter-notes table.cue-table td.detail .more strong { color: var(--fg); font-style: normal; font-weight: 500; }
+  .presenter-notes table.cue-table td.detail .more em { color: var(--accent); font-style: italic; }
+  .presenter-notes table.cue-table td.detail .more ul { margin: 0.35rem 0 0.35rem 1rem; list-style: disc; padding: 0; }
+  .presenter-notes table.cue-table td.detail .more ul li { margin: 0.2rem 0; padding: 0; }
+
+  .presenter-notes table.anticipate-table { margin-top: 0.25rem; margin-bottom: 0.75rem; background: rgba(255,255,255,0.02); }
+  .presenter-notes table.anticipate-table td.cue { color: var(--muted); font-size: 0.7rem; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .presenter-notes table.anticipate-table td { padding: 0.3rem 0.5rem 0.3rem 0; }
+
+  .presenter-notes .readaloud { font-family: var(--serif); font-style: italic; padding: 0.75rem 1rem; border-left: 3px solid var(--accent); background: rgba(192,129,87,0.08); margin: 0.75rem 0; font-size: 0.95rem; line-height: 1.55; }
+  .presenter-notes .readaloud .citation { display: block; margin-top: 0.4rem; font-style: normal; color: var(--muted); font-size: 0.8rem; }
+  .presenter-notes .aside { font-size: 0.82rem; color: var(--muted); font-style: italic; margin: 0.5rem 0; padding-left: 0.85rem; border-left: 1px solid var(--divider); }
+  .presenter-notes .label { display: block; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 1rem 0 0.3rem; font-weight: 500; }
+
+  .presenter-bar { grid-area: bar; display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 0.85rem 1.5rem; border-top: 1px solid var(--divider); background: #0a0e13; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); gap: 1rem; }
+  .presenter-bar .controls button { background: transparent; border: 1px solid var(--divider); color: var(--fg); padding: 0.45rem 0.9rem; margin-left: 0.4rem; cursor: pointer; border-radius: 3px; font-family: inherit; font-size: inherit; }
+  .presenter-bar .controls button:hover { border-color: var(--accent); }
+
+  body.reader-mode { overflow: auto; background: #f7f4ee; color: #1a1a1a; font-size: 18px; }
+  body.reader-mode .deck, body.reader-mode .chrome, body.reader-mode .progress-bar, body.reader-mode .edge-nav { display: none; }
+  body.reader-mode .reader-view { display: block; }
+
+  .reader-view { display: none; max-width: 38rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; font-family: var(--serif); }
+  .reader-view > header { margin-bottom: 4rem; padding-bottom: 2.5rem; border-bottom: 1px solid #d4cdbe; text-align: center; }
+  .reader-view > header h1 { font-family: var(--sans); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 200; line-height: 1.1; color: #1a1a1a; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+  .reader-view > header h1 em { font-style: italic; color: #8a6f3f; font-weight: 300; }
+  .reader-view > header .subtitle { font-style: italic; color: #6b6253; font-size: 1.15rem; margin-bottom: 0.75rem; }
+  .reader-view > header .meta { font-family: var(--sans); font-size: 0.78rem; color: #998a72; text-transform: uppercase; letter-spacing: 0.12em; }
+
+  .reader-section { margin-bottom: 2.5rem; }
+  .reader-section h2.section-header { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: #8a6f3f; text-transform: uppercase; letter-spacing: 0.15em; margin: 4rem 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #d4cdbe; }
+  .reader-section .anchor-q { font-family: var(--serif); font-size: 1.6rem; font-style: italic; line-height: 1.3; color: #2a2520; margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid #c08157; }
+  .reader-section .reveal-pull { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #8a6f3f; margin: 1rem 0; padding: 0.5rem 0; }
+  .reader-section .essay { font-family: var(--serif); font-size: 1.05rem; line-height: 1.75; color: #2a2520; margin: 1rem 0; }
+  .reader-section .essay em { color: #8a6f3f; font-style: italic; }
+  .reader-section .essay blockquote { font-style: italic; font-size: 1.15rem; padding: 0.5rem 0 0.5rem 1.25rem; border-left: 3px solid #c08157; margin: 1.25rem 0; color: #2a2520; }
+  .reader-section .benediction-block { text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.65; color: #2a2520; margin: 2rem 0; padding: 2rem; border-top: 1px solid #d4cdbe; border-bottom: 1px solid #d4cdbe; }
+  .reader-section .benediction-block em { color: #8a6f3f; }
+  .reader-view footer { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid #d4cdbe; font-size: 0.85rem; color: #998a72; text-align: center; font-style: italic; }
+
+  @media (max-width: 900px) {
+    .presenter-view { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "slide" "notes" "bar"; }
+    .presenter-slide-wrap { border-right: none; border-bottom: 1px solid var(--divider); }
+    .presenter-notes { padding: 1rem 1.25rem; font-size: 0.88rem; }
+    .reader-view { padding: 2rem 1rem 4rem; font-size: 17px; }
+  }
+
+  /* ===== St. Nicholas 2026 theme ===== */
+  :root {
+    --bg: #0c1a52; --fg: #f3e8cf; --accent: #d4af5a; --muted: #b3aed0; --divider: rgba(212,175,90,0.22);
+    --purple: #3b1f5e; --red: #7a1f2b;
+    --serif: 'Cormorant Garamond', 'Georgia', serif; --sans: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  }
+  body { background: radial-gradient(ellipse at 50% 40%, #13267a 0%, #0c1a52 55%, #08113a 100%); }
+  .slide { padding: 7vh 9vw; }
+  .slide h2 { font-family: var(--serif); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: clamp(2.6rem, 6vw, 5.2rem); color: var(--accent); line-height: 1.05; }
+  .slide .subtitle { font-family: var(--serif); color: var(--fg); opacity: .85; font-size: clamp(1.4rem, 2.6vw, 2.2rem); margin-top: 1.2rem; }
+  .slide .question { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(2.4rem, 4.8vw, 4.2rem); line-height: 1.2; max-width: 22ch; color: var(--fg); }
+  .slide .pull-quote { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.35; max-width: 30ch; border-left: 3px solid var(--accent); color: var(--fg); }
+  .slide .pull-quote .citation { font-family: var(--sans); font-size: .42em; color: var(--accent); letter-spacing: .12em; text-transform: uppercase; margin-top: 1.4rem; }
+  .slide .word { font-family: var(--serif); font-size: clamp(4rem, 10vw, 8rem); color: var(--accent); line-height: 1; margin-bottom: 1.5rem; }
+  .slide .reversed { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.3; color: var(--fg); max-width: 26ch; }
+  .slide .gold { color: var(--accent); }
+
+  /* section dividers: Advent purple */
+  .slide.section { background: radial-gradient(ellipse at 50% 45%, #50307e 0%, #3b1f5e 55%, #26123f 100%); }
+  .slide.section .eyebrow { font-family: var(--sans); font-size: clamp(.8rem, 1.2vw, 1rem); letter-spacing: .35em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.6rem; }
+  .slide.section h2::after { content: ''; display: block; width: 72px; height: 2px; background: var(--accent); margin: 1.8rem auto 0; opacity: .8; }
+
+  /* liturgy */
+  .liturgy { max-width: min(68rem, 84vw); width: 100%; text-align: left; }
+  .liturgy.long p { font-size: clamp(1.4rem, 2.45vw, 2.3rem); line-height: 1.42; }
+  .liturgy .ref { font-family: var(--sans); font-size: clamp(.75rem, 1.1vw, .95rem); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--divider); display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+  .liturgy p { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.45; color: var(--fg); }
+  .liturgy.resp p { margin-bottom: .9rem; padding-left: 6.2rem; position: relative; }
+  .liturgy.resp p .lead-tag, .liturgy.resp p .all-tag { position: absolute; left: 0; top: .55em; }
+  .liturgy.resp p.a { font-weight: 700; color: #f8e3a8; }
+  .lead-tag, .all-tag { font-family: var(--sans); font-size: clamp(.6rem, .85vw, .75rem); letter-spacing: .14em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 2px; line-height: 1; font-weight: 600; }
+  .lead-tag { color: var(--muted); border: 1px solid rgba(179,174,208,.4); }
+  .all-tag { color: #f8e3a8; background: var(--red); }
+
+  /* timeline */
+  table.timeline { border-collapse: collapse; font-family: var(--serif); text-align: left; font-variant-numeric: lining-nums; }
+  table.timeline td { padding: .45rem 1.4rem; border-bottom: 1px solid var(--divider); font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--fg); }
+  table.timeline tr:last-child td { border-bottom: none; }
+  table.timeline td:first-child { color: var(--accent); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* cover */
+  .slide.cover-slide { padding: 0; background: #0c1a52; }
+  .slide.cover-slide img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* presenter notes */
+  .presenter-notes { background: #0e1a45; font-family: var(--sans); font-size: .9rem; }
+  .presenter-notes .label { display: block; font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: .9rem 0 .4rem; }
+  .presenter-notes table.cue-table td.detail { font-family: var(--sans); }
+  body.presenter-mode { background: #08113a; }
+</style>
+</head>
+<body>
+
+<main class="deck" id="deck">
+
+  <!-- ===================== GATHERING ===================== -->
+  <section class="slide active cover-slide" data-pattern="title">
+    <img src="../assets/st-nicholas-2026/cover.png" alt="Rekindling the Feast of St. Nicholas">
+    <aside class="notes">
+      <span class="label">Gathering · 8:30–8:38</span>
+      <table class="cue-table">
+        <tr><td class="cue">Audio</td><td class="detail">Good King Wenceslas as people arrive</td></tr>
+        <tr><td class="cue">Song context</td><td class="detail">J. M. Neale, 1853 · Wenceslas, 10th-c. duke of Bohemia · goes out in the snow on the feast after Christmas with food and firewood for a poor man · a ruler going down to the poor</td></tr>
+        <tr><td class="cue">Welcome</td><td class="detail">Dec 6 = his actual feast day · gifts belonged to this day until the Reformation · this morning: old prayers, a few readings, conversation</td></tr>
+        <tr><td class="cue">Through-line</td><td class="detail">Christmas is God making things good again <span class="arrow">→</span> Magnificat = the standard <span class="arrow">→</span> Nicholas = the standard in a person <span class="arrow">→</span> we turned him into the Magnificat backwards <span class="arrow">→</span> celebrating him brings him back</td></tr>
+      </table>
+      <span class="label">Story · who he was</span>
+      <table class="cue-table">
+        <tr><td class="cue">Born</td><td class="detail">Patara, Lycia (southern Turkey), c. 270 · only child of wealthy Christian parents</td></tr>
+        <tr><td class="cue">Orphaned</td><td class="detail">Parents die in an epidemic · he gives the inheritance away to the poor</td></tr>
+        <tr><td class="cue">Childhood legends</td><td class="detail">Stood up in his first bath · as a baby nursed only once on Wednesdays and Fridays, the fast days <em>(legend)</em></td></tr>
+        <tr><td class="cue">Made bishop</td><td class="detail">Bishops of Lycia gather to choose Myra's bishop · one dreams: the first man through the church door at dawn, named Nicholas · young Nicholas walks in early to pray · made bishop on the spot <em>(legend)</em></td></tr>
+        <tr><td class="cue">Prison</td><td class="detail">Jailed under Diocletian's persecution · freed under Constantine</td></tr>
+        <tr><td class="cue">Died</td><td class="detail">Myra, December 6, c. 343</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy">
+      <div class="ref">Troparion of St. Nicholas · Orthodox, Tone 4 · <span class="all-tag">All</span></div>
+      <p>The truth of things revealed you to your flock as a rule of faith,<br>
+      a model of meekness, and a teacher of temperance.<br>
+      Through humility, you attained the heights;<br>
+      and through poverty, riches.<br>
+      O Father and Hierarch Nicholas, intercede with Christ God<br>
+      that our souls may be saved.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">A troparion = the short hymn Orthodox churches sing for a saint on their day · sung for Nicholas every Dec 6</td></tr>
+        <tr><td class="cue">Listen for</td><td class="detail">“rule of faith” · “humility… heights · poverty… riches”</td></tr>
+        <tr><td class="cue">Do</td><td class="detail">Read together</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== THE STANDARD ===================== -->
+  <section class="slide section" data-pattern="section">
+    <div class="eyebrow">I</div>
+    <h2>The Standard</h2>
+    <aside class="notes">
+      <span class="label">The standard · 8:38–8:53</span>
+      <table class="cue-table">
+        <tr><td class="cue">Core idea</td><td class="detail">The Magnificat is the measuring stick for Christmas · not “be nice” · who goes down, who goes up, who gets fed, who leaves empty</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy">
+      <div class="ref">Antiphon before the Magnificat · Feast of St. Nicholas · <span class="lead-tag">Leader</span></div>
+      <p>O the goodness of Christ, worthy of all praise,<br>
+      who makes known far and wide the merits of his servant Nicholas:<br>
+      for from his tomb flows oil that heals all who are weak.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">Medieval Western church · sung right before the Magnificat at evening prayer on his feast</td></tr>
+        <tr><td class="cue">The oil</td><td class="detail">Fragrant liquid (“manna”) still collected from his bones · first at Myra · now at Bari, Italy, every May 9</td></tr>
+        <tr><td class="cue">Set up</td><td class="detail">Boy bishop: for centuries Dec 6 a child was made bishop until Dec 28 · at “brought down the powerful” the bishop left his chair · at “lifted up the lowly” the boy sat · Henry VIII banned it (1541) · “we're going to do that”</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy resp long">
+      <div class="ref">The Magnificat · Luke 1:46–50</div>
+      <p class="l"><span class="lead-tag">Leader</span>My soul magnifies the Lord, and my spirit rejoices in God my Savior,</p>
+      <p class="a"><span class="all-tag">All</span>for he has looked with favor on the lowliness of his servant.</p>
+      <p class="l"><span class="lead-tag">Leader</span>Surely, from now on all generations will call me blessed; for the Mighty One has done great things for me, and holy is his name.</p>
+      <p class="a"><span class="all-tag">All</span>His mercy is for those who fear him from generation to generation.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">Mary's song · sung every evening in the Western church for over a thousand years</td></tr>
+        <tr><td class="cue">Do</td><td class="detail">Responsive · kid ready by the chair</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy resp long">
+      <div class="ref">The Magnificat · Luke 1:51–53</div>
+      <p class="l"><span class="lead-tag">Leader</span>He has shown strength with his arm; he has scattered the proud in the thoughts of their hearts.</p>
+      <p class="a"><span class="all-tag">All</span>He has brought down the powerful from their thrones,</p>
+      <p class="a"><span class="all-tag">All</span>and lifted up the lowly;</p>
+      <p class="l"><span class="lead-tag">Leader</span>he has filled the hungry with good things,</p>
+      <p class="a"><span class="all-tag">All</span>and sent the rich away empty.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Chair</td><td class="detail"><strong>“brought down the powerful”</strong> <span class="arrow">→</span> stand, leave the chair · <strong>“lifted up the lowly”</strong> <span class="arrow">→</span> kid sits</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy resp">
+      <div class="ref">The Magnificat · Luke 1:54–55</div>
+      <p class="l"><span class="lead-tag">Leader</span>He has helped his servant Israel, in remembrance of his mercy,</p>
+      <p class="a"><span class="all-tag">All</span>according to the promise he made to our ancestors, to Abraham and to his descendants forever.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">After</td><td class="detail">Name what just happened with the chair · the church acted out the Magnificat on this day</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="word">κανών</p>
+    <p class="question">“a rule of faith”</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Point</td><td class="detail">Troparion's word = <em>kanon</em> · a measuring rule, a straight edge</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">The church didn't remember a nice man · it held him up as the ruler you measure faith against</td></tr>
+        <tr><td class="cue">Connect</td><td class="detail">“Humility… heights · poverty… riches” = the Magnificat in one line</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="source">
+    <p class="pull-quote">What happened in the body of Mary will happen in everyone who receives the life of God.<span class="citation">Gregory of Nyssa · 4th century</span></p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Point</td><td class="detail">Gregory = a bishop in the same century and region as Nicholas</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Mary sings the reversal <span class="arrow">→</span> Nicholas lives it <span class="arrow">→</span> it passes to us</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="question">If the Magnificat is the test, what in our Christmas fails it?</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Ask</td><td class="detail">Open floor · let it sit</td></tr>
+        <tr><td class="cue">Next</td><td class="detail">A standard needs a method · how did Nicholas actually live it?</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== THE HOW ===================== -->
+  <section class="slide section" data-pattern="section">
+    <div class="eyebrow">II</div>
+    <h2>The How</h2>
+    <p class="subtitle">Protecting peace</p>
+    <aside class="notes">
+      <span class="label">The how · 8:53–9:13</span>
+      <table class="cue-table">
+        <tr><td class="cue">Core idea</td><td class="detail">Peace isn't calm or quiet · peace (shalom) = the weak being safe · his gifts were meant to bring shalom, not comfort</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy long">
+      <div class="ref">Daniel 3:24–25</div>
+      <p>Then King Nebuchadnezzar was astonished and rose up quickly. He said to his counselors, “Was it not three men that we threw bound into the fire?” They answered the king, “True, O king.” He replied, “But I see four men unbound, walking in the middle of the fire, and they are not hurt; and the fourth has the appearance of a god.”</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">Three young men thrown into the furnace for refusing to bow to the king's golden statue · then the king looks in</td></tr>
+        <tr><td class="cue">Lantern</td><td class="detail">Your lantern metaphor here</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">God doesn't put the fire out from a distance · God gets in it with the condemned · incarnation = the fourth man in the furnace</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy">
+      <div class="ref">Kontakion of St. Nicholas · Orthodox, Tone 3 · <span class="all-tag">All</span></div>
+      <p>You were shown forth in Myra as an officiant of the sacred rites,<br>
+      for you fulfilled the Gospel of Christ, O Venerable Nicholas,<br>
+      by laying down your life for your people,<br>
+      and saving the innocent from death.<br>
+      Therefore, you were sanctified as a great initiate of God's grace.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">Second hymn Orthodox churches sing for him on Dec 6 · remembers the oldest story told about him (written c. 400)</td></tr>
+      </table>
+      <span class="label">Story · the three innocents (oldest story)</span>
+      <table class="cue-table">
+        <tr><td class="cue">Set</td><td class="detail">Imperial troops stop at Myra · riots in the market · Nicholas goes down to calm it</td></tr>
+        <tr><td class="cue">News</td><td class="detail">Governor Eustathius, bribed, has condemned three innocent local men</td></tr>
+        <tr><td class="cue">Scene</td><td class="detail">Nicholas runs to the execution ground · three men kneeling, blindfolded · sword already raised</td></tr>
+        <tr><td class="cue">Act</td><td class="detail">He grabs the blade out of the executioner's hands · frees them · confronts the governor until he confesses</td></tr>
+        <tr><td class="cue">Sequel</td><td class="detail">The three generals who watched (Nepotian, Ursus, Herpylion) are later framed in Constantinople and condemned · in prison they pray to “the God of Nicholas” · Nicholas appears to Emperor Constantine in a dream · they're freed</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy">
+      <div class="ref">Luke 6:20–21 · <span class="lead-tag">Reader 1</span></div>
+      <p>Blessed are you who are poor, for yours is the kingdom of God.<br>
+      Blessed are you who are hungry now, for you will be filled.<br>
+      Blessed are you who weep now, for you will laugh.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">The Gospel the Orthodox Church reads at his feast-day liturgy</td></tr>
+        <tr><td class="cue">Set up</td><td class="detail">Two kinds of weeping · two readers</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy long">
+      <div class="ref">Revelation 18:11–13 · <span class="lead-tag">Reader 2</span></div>
+      <p>And the merchants of the earth weep and mourn for her, since no one buys their cargo anymore, cargo of gold, silver, jewels and pearls, fine linen, purple, silk and scarlet… horses and chariots, slaves, <span class="gold">and human lives.</span></p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">The fall of Babylon, the great trading city · kings, merchants and sailors all weep</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Luke: the poor weep now and will laugh · Rev 18: the merchants weep because the market collapsed</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Last item on the cargo list = human lives</td></tr>
+      </table>
+      <span class="label">Story · the dowry</span>
+      <table class="cue-table">
+        <tr><td class="cue">Set</td><td class="detail">A once-wealthy man in Patara loses everything · three daughters, no dowry · no marriage <span class="arrow">→</span> sold into prostitution or slavery</td></tr>
+        <tr><td class="cue">Night 1</td><td class="detail">Nicholas throws a bag of gold through the window · the oldest marries</td></tr>
+        <tr><td class="cue">Night 2</td><td class="detail">Again · the second marries</td></tr>
+        <tr><td class="cue">Night 3</td><td class="detail">The father waits up, catches him · Nicholas asks him to tell no one</td></tr>
+        <tr><td class="cue">Connect</td><td class="detail">The daughters were about to become the cargo · the gold took them off the list</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy long">
+      <div class="ref">1 Corinthians 9:20–22</div>
+      <p>To the Jews I became as a Jew, in order to win Jews. To those under the law I became as one under the law… To those outside the law I became as one outside the law… <span class="gold">To the weak I became weak, so that I might win the weak.</span> I have become all things to all people, that I might by all means save some.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Point</td><td class="detail">Look at the list · it never says “to the strong I became strong”</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Nicholas never had to go to the strong · he stood against them (the governor, the money that bought the execution)</td></tr>
+      </table>
+      <span class="label">More stories · tell as time allows</span>
+      <table class="cue-table">
+        <tr><td class="cue">Grain</td><td class="detail">Famine in Myra · grain ships from Alexandria bound for the emperor in Constantinople anchor in the harbor · he asks each for 100 measures · sailors fear being short · he promises they won't be · they arrive at full weight · Myra eats for two years and has seed to plant</td></tr>
+        <tr><td class="cue">Storm</td><td class="detail">Sailors off Lycia in a storm cry to him · a figure appears on deck, takes the rigging, calms the sea, vanishes · in Myra they find him in church and recognize him <em>(legend)</em> · why he's patron of sailors</td></tr>
+        <tr><td class="cue">Artemis</td><td class="detail">Myra's great temple of Artemis · he tears it down <em>(from his Life)</em></td></tr>
+        <tr><td class="cue">Nicaea</td><td class="detail">Council of Nicaea, 325 · Arius argues Jesus is a created being · Nicholas crosses the room and slaps him · stripped of his bishop's vestments, jailed · that night Jesus and Mary appear and give them back <em>(legend)</em></td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="question">In December, whose weeping do we answer?</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Ask</td><td class="detail">Pairs first, then floor</td></tr>
+        <tr><td class="cue">Next</td><td class="detail">So how did the man who grabbed the sword end up selling soda?</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== THE DRIFT ===================== -->
+  <section class="slide section" data-pattern="section">
+    <div class="eyebrow">III</div>
+    <h2>From Myra to Macy's</h2>
+    <aside class="notes">
+      <span class="label">The drift · 9:13–9:25</span>
+      <table class="cue-table">
+        <tr><td class="cue">Core idea</td><td class="detail">Santa is the Magnificat backwards · the houses that already have the most get the most toys</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="reversed">He has filled the rich with good things,<br>and sent the hungry away empty.</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Do</td><td class="detail">Put it up · say nothing · let them notice</td></tr>
+        <tr><td class="cue">Then</td><td class="detail">“That's the Magnificat backwards. That's also how Santa works.”</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="timeline">
+    <table class="timeline">
+      <tr><td>343</td><td>Nicholas dies in Myra, December 6</td></tr>
+      <tr><td>1087</td><td>Sailors from Bari carry off his bones</td></tr>
+      <tr><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr>
+      <tr><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr>
+      <tr><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr>
+      <tr><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr>
+      <tr><td>1924</td><td>Macy's parade ends with Santa</td></tr>
+      <tr><td>1931</td><td>Coca-Cola's Santa</td></tr>
+      <tr><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr>
+    </table>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Bari</td><td class="detail">1087 · 62 sailors and merchants from Bari land at Myra, break open the tomb, sail the bones home · arrive May 9 · his bones were taken by merchants</td></tr>
+        <tr><td class="cue">Reformation</td><td class="detail">Saints' days downplayed · gift-bringer shifts to the Christ Child on Christmas Eve · Dutch keep Sinterklaas</td></tr>
+        <tr><td class="cue">New York</td><td class="detail">Dutch Sinterklaas in New Amsterdam · Pintard and the New-York Historical Society push him (1804–1810) · Irving's satire (1809)</td></tr>
+        <tr><td class="cue">Poems</td><td class="detail">1821 <em>The Children's Friend</em> = first reindeer · 1823 Moore's poem moves him to Christmas Eve, stockings, the chimney</td></tr>
+        <tr><td class="cue">Stores</td><td class="detail">1840s stores advertise holiday sales, life-size Santas, then live ones</td></tr>
+        <tr><td class="cue">Macy's</td><td class="detail">1924 Thanksgiving parade ends with Santa · 1926 Macy's teams with a reindeer-meat salesman for a live display</td></tr>
+        <tr><td class="cue">Coke</td><td class="detail">Haddon Sundblom paints Santa for Coca-Cola ads (1931) · the red suit was already around; Coke made it the standard image</td></tr>
+        <tr><td class="cue">Rudolph</td><td class="detail">1939 Montgomery Ward coloring-book giveaway to bring families into stores · almost named Rollo</td></tr>
+        <tr><td class="cue">Face</td><td class="detail">Facial anthropologist Caroline Wilkinson rebuilt his face from 1950s measurements of his skull: a badly broken nose</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="question">From the bishop of Myra<br>to the mascot of Macy's.</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Point</td><td class="detail">Nicholas = patron saint of merchants and sailors · the same people weeping in Revelation 18</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">We made the protector of the cargo into the mascot of the people selling it</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="source">
+    <p class="pull-quote">The myths of a culture tend to reflect the desires of a culture.</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Point</td><td class="detail">Santa shows what we want · comfortable affluence, a quaint morning, new stuff</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Not only culture's fault · the church does it with its saints, and with Jesus · keep the warmth, drop the danger</td></tr>
+        <tr><td class="cue">Point</td><td class="detail">Nicholas would probably be killed in our culture today</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="question">Santa gives the most to the kids who already have the most. Where does our church do the same?</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Ask</td><td class="detail">Open floor</td></tr>
+        <tr><td class="cue">Next</td><td class="detail">So we don't throw him out · we bring him back</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== BRING HIM BACK ===================== -->
+  <section class="slide section" data-pattern="section">
+    <div class="eyebrow">IV</div>
+    <h2>Making Things Good Again</h2>
+    <aside class="notes">
+      <span class="label">Bring him back · 9:25–9:35</span>
+      <table class="cue-table">
+        <tr><td class="cue">Core idea</td><td class="detail">Nicholas is the example · the season tells his story · the traditions let us practice it</td></tr>
+        <tr><td class="cue">Connect</td><td class="detail">2019 village child: “Will there be a way to make life for everyone good again?” · the king: “Will you join me in making this kingdom good again?”</td></tr>
+      </table>
+      <span class="label">The shoes</span>
+      <table class="cue-table">
+        <tr><td class="cue">Custom</td><td class="detail">Night of Dec 5 · children in the Netherlands, Germany and beyond set out shoes · hay or a carrot for his horse</td></tr>
+        <tr><td class="cue">Legend</td><td class="detail">The dowry gold landed in shoes or stockings drying by the fire <em>(later addition; oldest Life has gold through a window)</em></td></tr>
+        <tr><td class="cue">History</td><td class="detail">Shoes came first · Moore's 1823 poem moved it to stockings and Christmas Eve</td></tr>
+        <tr><td class="cue">Meaning</td><td class="detail">You wake up to something good you didn't earn · then you put those same shoes on and walk out</td></tr>
+      </table>
+      <span class="label">Stories · patron of children</span>
+      <table class="cue-table">
+        <tr><td class="cue">Three boys</td><td class="detail">Famine · a butcher lures three boys in, kills them, salts them in a barrel to sell as meat · Nicholas comes to the inn, names the crime, raises them alive <em>(medieval legend)</em></td></tr>
+        <tr><td class="cue">Basil</td><td class="detail">Boy from Myra kidnapped by raiders on Nicholas's feast · made the emir's cupbearer · a year later, on the feast, his parents pray · he's suddenly home, still holding the emir's cup <em>(legend)</em></td></tr>
+        <tr><td class="cue">Optional</td><td class="detail">What St. Nicholas Day looks like in your own house</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <p class="question">What's one thing in your house or on your road that could be made good again before Christmas?</p>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Ask</td><td class="detail">Let people name one</td></tr>
+        <tr><td class="cue">Next</td><td class="detail">Back to Mary's song</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== RESPONSE ===================== -->
+  <section class="slide section" data-pattern="section">
+    <div class="eyebrow">Response</div>
+    <h2>Canticle of the Turning</h2>
+    <p class="subtitle">Rory Cooney · the Magnificat</p>
+    <aside class="notes">
+      <span class="label">Response · 9:35–9:42</span>
+      <table class="cue-table">
+        <tr><td class="cue">Audio</td><td class="detail">Canticle of the Turning</td></tr>
+        <tr><td class="cue">Context</td><td class="detail">Rory Cooney, 1990 · the Magnificat set to an old Irish tune · we started with Mary's song, we end with it</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy resp long">
+      <div class="ref">From the Akathist to St. Nicholas · Orthodox</div>
+      <p class="l"><span class="lead-tag">Leader</span>O champion wonderworker and superb servant of Christ, thou who pourest out for all the world the most precious myrrh of mercy and an inexhaustible sea of miracles, I praise thee with love, O Saint Nicholas; and as thou art one having boldness toward the Lord, from all dangers do thou deliver us, that we may cry to thee:</p>
+      <p class="a"><span class="all-tag">All</span>Rejoice, O Nicholas, Great Wonderworker!</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">Akathist = Orthodox hymn of praise · means “not sitting” · prayed standing</td></tr>
+        <tr><td class="cue">Context</td><td class="detail">Orthodox ask the saints to pray for them, the way you'd ask a friend · we read it as they do</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy resp">
+      <div class="ref">From the Akathist to St. Nicholas · Orthodox</div>
+      <p class="l"><span class="lead-tag">Leader</span>Rejoice, seeker of those in need.<br>
+      Rejoice, blameless provider for the three maidens.<br>
+      Rejoice, hope of the hopeless.<br>
+      Rejoice, strong uplifting of the fallen.<br>
+      Rejoice, for through thee lamentation is banished.</p>
+      <p class="a"><span class="all-tag">All</span>Rejoice, O Nicholas, Great Wonderworker!</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Do</td><td class="detail">Leader reads · all respond</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy long">
+      <div class="ref">Collect for Nicholas of Myra · Episcopal · <span class="all-tag">All</span></div>
+      <p>Almighty God, in your love you gave your servant Nicholas of Myra a perpetual name for deeds of kindness both on land and sea: Grant, we pray, that your Church may never cease to work for the happiness of children, the safety of sailors, the relief of the poor, and the help of those tossed by tempests of doubt or grief; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. <span class="gold">Amen.</span></p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">The prayer the Episcopal Church uses on his day · names who he's patron of: children, sailors, the poor</td></tr>
+        <tr><td class="cue">Do</td><td class="detail">Read together</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <!-- ===================== SENDING ===================== -->
+  <section class="slide" data-pattern="liturgy">
+    <div class="liturgy long">
+      <div class="ref">Blessing · Roman Missal, Feast of St. Nicholas</div>
+      <p>We humbly implore your mercy, Lord:<br>
+      protect us in all dangers<br>
+      through the prayers of the Bishop Saint Nicholas,<br>
+      that the way of salvation may lie open before us.<br>
+      Through our Lord Jesus Christ, your Son,<br>
+      who lives and reigns with you in the unity of the Holy Spirit,<br>
+      one God, for ever and ever. <span class="gold">Amen.</span></p>
+    </div>
+    <aside class="notes">
+      <span class="label">Sending · 9:42–9:45</span>
+      <table class="cue-table">
+        <tr><td class="cue">Context</td><td class="detail">The prayer Catholic churches pray at Mass on Dec 6</td></tr>
+        <tr><td class="cue">Then</td><td class="detail">On to the 10:00 service</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide cover-slide" data-pattern="title">
+    <img src="../assets/st-nicholas-2026/cover.png" alt="Rekindling the Feast of St. Nicholas">
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">End</td><td class="detail">Up as people head to the 10:00</td></tr>
+      </table>
+    </aside>
+  </section>
+
+</main>
+
+<div class="presenter-view" id="presenterView">
+  <div class="presenter-slide-wrap">
+    <div class="presenter-current">
+      <iframe id="presenterSlideFrame" src="" title="Slide preview"></iframe>
+    </div>
+    <div class="presenter-next" id="presenterNext">
+      <span class="next-label">Next &#8594;</span>
+      <div class="presenter-next-frame-wrap">
+        <iframe id="presenterNextFrame" src="" title="Next slide preview"></iframe>
+        <div class="presenter-next-end" id="presenterNextEnd">End of deck</div>
+      </div>
+    </div>
+  </div>
+  <div class="presenter-notes">
+    <div class="notes-content" id="presenterNotes"></div>
+  </div>
+  <div class="presenter-bar">
+    <span class="slide-counter">Slide <span id="presenterSlideNum">1</span> of <span id="presenterSlideTotal">57</span></span>
+    <span></span>
+    <span class="controls">
+      <button id="presenterPrev">← Prev</button>
+      <button id="presenterNextBtn">Next →</button>
+    </span>
+  </div>
+</div>
+
+<div class="reader-view" id="readerView">
+  <header>
+    <h1>Rekindling the Feast of <em>St. Nicholas</em></h1>
+    <p class="subtitle">From Myra to Macy’s, and back to the Saint called Nicholas</p>
+    <p class="meta">December 6, 2026</p>
+  </header>
+  <div id="readerSections"></div>
+  <footer>
+    The live deck is at <a href="https://tylerkleeberger.github.io/workshop-decks/" style="color: #8a6f3f; text-decoration: underline;">tylerkleeberger.github.io/workshop-decks</a>.
+  </footer>
+</div>
+
+<button class="edge-nav edge-prev" onclick="prevSlide()" aria-label="Previous slide">&#8592;</button>
+<button class="edge-nav edge-next" onclick="nextSlide()" aria-label="Next slide">&#8594;</button>
+
+<div class="chrome">
+  <span><span id="slideCounter">1</span> / <span id="slideTotal">57</span></span>
+  <span>
+        <button onclick="openPresenter()">Pop out presenter</button>
+    <button onclick="toggleFullscreen()">Fullscreen</button>
+  </span>
+</div>
+
+<div class="progress-bar" id="progressBar" style="width: 0%"></div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let currentIndex = 0;
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode') || (params.get('reader') ? 'reader' : 'audience');
+  const channel = new BroadcastChannel('st-nicholas-2026-sync');
+
+  if (params.get('embed') === '1') document.body.classList.add('embed-mode');
+
+  if (mode === 'presenter') { document.body.classList.add('presenter-mode'); initPresenter(); }
+  else if (mode === 'reader') { document.body.classList.add('reader-mode'); initReader(); }
+  else { initAudience(); }
+
+  function initAudience() {
+    if (params.get('preview') === 'next') { initPreview(); return; }
+    showSlide(0);
+    document.body.classList.add('chrome-visible');
+    let chromeTimeout = setTimeout(() => document.body.classList.remove('chrome-visible'), 2500);
+    document.addEventListener('mousemove', () => {
+      document.body.classList.add('chrome-visible');
+      clearTimeout(chromeTimeout);
+      chromeTimeout = setTimeout(() => document.body.classList.remove('chrome-visible'), 2500);
+    });
+    channel.onmessage = (e) => {
+      if (e.data.type === 'slide-change') showSlide(e.data.index, true);
+      else if (e.data.type === 'request-state') channel.postMessage({ type: 'state', index: currentIndex });
+    };
+    channel.postMessage({ type: 'audience-ready' });
+  }
+
+  // Passive next-slide viewer for presenter mode. Renders currentIndex + 1.
+  // Never broadcasts — it only listens, so it can't perturb the sync.
+  function initPreview() {
+    function render(curIndex) {
+      const nextIndex = curIndex + 1;
+      slides.forEach(s => s.classList.remove('active'));
+      if (nextIndex >= 0 && nextIndex < total) slides[nextIndex].classList.add('active');
+    }
+    window.__previewSetCurrent = render;   // parent (presenter) drives this directly — robust against missed channel messages
+    channel.onmessage = (e) => {
+      if (e.data.type === 'slide-change' || e.data.type === 'state') render(e.data.index);
+    };
+    channel.postMessage({ type: 'request-state' });
+    render(0);
+  }
+
+  function initPresenter() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('mode', 'audience');
+    url.searchParams.set('embed', '1');
+    url.searchParams.delete('reader');
+    document.getElementById('presenterSlideFrame').src = url.toString();
+    const nurl = new URL(window.location.href);
+    nurl.searchParams.set('mode', 'audience');
+    nurl.searchParams.set('embed', '1');
+    nurl.searchParams.set('preview', 'next');
+    nurl.searchParams.delete('reader');
+    document.getElementById('presenterNextFrame').src = nurl.toString();
+    updatePresenterNotes(currentIndex);
+    document.getElementById('presenterPrev').onclick = () => prevSlide();
+    document.getElementById('presenterNextBtn').onclick = () => nextSlide();
+    channel.postMessage({ type: 'presenter-opened' });
+    channel.onmessage = (e) => {
+      if (e.data.type === 'slide-change' || e.data.type === 'state') {
+        currentIndex = e.data.index;
+        updatePresenterNotes(currentIndex);
+      }
+    };
+    channel.postMessage({ type: 'request-state' });
+    window.addEventListener('beforeunload', () => { channel.postMessage({ type: 'presenter-closed' }); });
+  }
+
+  function updatePresenterNotes(index) {
+    const current = slides[index];
+    const notesEl = current.querySelector('aside.notes');
+    document.getElementById('presenterNotes').innerHTML = notesEl ? notesEl.innerHTML : '<em style="color:var(--muted)">No notes for this slide.</em>';
+    document.getElementById('presenterSlideNum').textContent = index + 1;
+    document.getElementById('presenterSlideTotal').textContent = total;
+    const nextWrap = document.getElementById('presenterNext');
+    if (nextWrap) nextWrap.classList.toggle('at-end', index + 1 >= total);
+    // Drive the next-slide preview directly so it can't drift if a channel message is missed
+    const pf = document.getElementById('presenterNextFrame');
+    try { if (pf && pf.contentWindow && pf.contentWindow.__previewSetCurrent) pf.contentWindow.__previewSetCurrent(index); } catch (e) {}
+  }
+
+  function initReader() {
+    const container = document.getElementById('readerSections');
+    let currentSectionHTML = '';
+    function flushSection() {
+      if (currentSectionHTML) {
+        const wrap = document.createElement('div');
+        wrap.className = 'reader-section';
+        wrap.innerHTML = currentSectionHTML;
+        container.appendChild(wrap);
+        currentSectionHTML = '';
+      }
+    }
+    slides.forEach((slide, i) => {
+      const pattern = slide.dataset.pattern;
+      const readerEl = slide.querySelector('aside.reader');
+      const readerHTML = readerEl ? readerEl.innerHTML : '';
+      if (pattern === 'section') {
+        flushSection();
+        const sectionTitle = slide.querySelector('h2')?.textContent || '';
+        currentSectionHTML += `<h2 class="section-header">${sectionTitle}</h2>`;
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        return;
+      }
+      if (pattern === 'title') {
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        return;
+      }
+      if (pattern === 'anchor') {
+        const q = slide.querySelector('.question')?.innerHTML || '';
+        if (q) currentSectionHTML += `<div class="anchor-q">${q}</div>`;
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        return;
+      }
+      if (pattern === 'reveal') {
+        const kicker = slide.querySelector('.kicker')?.innerHTML;
+        const landed = slide.querySelector('.landed')?.textContent;
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        if (kicker) currentSectionHTML += `<p class="reveal-pull">${kicker}</p>`;
+        if (landed) currentSectionHTML += `<p class="reveal-pull" style="text-align: center; font-size: 1.5rem;">${landed}</p>`;
+        return;
+      }
+      if (pattern === 'source') {
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        return;
+      }
+      if (pattern === 'benediction') {
+        const ben = slide.querySelector('.benediction')?.innerHTML || '';
+        if (ben) currentSectionHTML += `<div class="benediction-block">${ben}</div>`;
+        if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+        return;
+      }
+      if (readerHTML) currentSectionHTML += `<div class="essay">${readerHTML}</div>`;
+    });
+    flushSection();
+  }
+
+  function showSlide(index, fromSync = false) {
+    if (index < 0 || index >= total) return;
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+    currentIndex = index;
+    document.getElementById('slideCounter') && (document.getElementById('slideCounter').textContent = index + 1);
+    document.getElementById('slideTotal') && (document.getElementById('slideTotal').textContent = total);
+    const progress = ((index + 1) / total) * 100;
+    const bar = document.getElementById('progressBar');
+    if (bar) bar.style.width = `${progress}%`;
+    if (!fromSync) channel.postMessage({ type: 'slide-change', index });
+    if (document.body.classList.contains('presenter-mode')) updatePresenterNotes(index);
+  }
+
+  function nextSlide() { showSlide(currentIndex + 1); }
+  function prevSlide() { showSlide(currentIndex - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+    if (e.key === 'End') { e.preventDefault(); showSlide(total - 1); }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+    if (e.key === 'p' || e.key === 'P') { e.preventDefault(); openPresenter(); }
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+  function openPresenter() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('mode', 'presenter');
+    const win = window.open(url.toString(), 'wwjd-part2-presenter', 'width=1400,height=900');
+    if (win) win.focus();
+  }
+
+  let touchStartX = null;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { if (dx < 0) nextSlide(); else prevSlide(); }
+    touchStartX = null;
+  });
+</script>
+
+</body>
+</html>

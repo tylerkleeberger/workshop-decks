@@ -1,6 +1,13 @@
 {
   "decks": [
     {
+      "slug": "rekindling-st-nicholas",
+      "title": "Rekindling the Feast of St. Nicholas",
+      "subtitle": "From Myra to Macy’s, and back to the Saint called Nicholas",
+      "date": "2026-12-06",
+      "displayDate": "December 6, 2026"
+    },
+    {
       "slug": "wwjd-with-ai-part-2",
       "title": "AI, Rockets, & Bicycles",
       "subtitle": "Part Two — Technological ethics for the age of AI: tools, systems, and how to tell the difference",
