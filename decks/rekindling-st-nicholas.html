@@ -197,6 +197,12 @@
   .presenter-notes .label { display: block; font-family: var(--sans); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: .9rem 0 .4rem; }
   .presenter-notes table.cue-table td.detail { font-family: var(--sans); }
   body.presenter-mode { background: #08113a; }
+
+  /* responsive lines: label column aligned to first line; continuation lines unlabeled */
+  .liturgy.resp p { display: grid; grid-template-columns: 6.2rem 1fr; column-gap: 0; align-items: baseline; padding-left: 0; }
+  .liturgy.resp p .lead-tag, .liturgy.resp p .all-tag { position: static; justify-self: start; transform: translateY(-0.18em); }
+  .liturgy.resp p.cont { margin-top: -0.55rem; }
+  .liturgy.resp p.cont .all-tag { visibility: hidden; }
 </style>
 </head>
 <body>
@@ -276,10 +282,10 @@
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy resp long">
       <div class="ref">The Magnificat · Luke 1:46–50</div>
-      <p class="l"><span class="lead-tag">Leader</span>My soul magnifies the Lord, and my spirit rejoices in God my Savior,</p>
-      <p class="a"><span class="all-tag">All</span>for he has looked with favor on the lowliness of his servant.</p>
-      <p class="l"><span class="lead-tag">Leader</span>Surely, from now on all generations will call me blessed; for the Mighty One has done great things for me, and holy is his name.</p>
-      <p class="a"><span class="all-tag">All</span>His mercy is for those who fear him from generation to generation.</p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">My soul magnifies the Lord, and my spirit rejoices in God my Savior,</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">for he has looked with favor on the lowliness of his servant.</span></p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">Surely, from now on all generations will call me blessed; for the Mighty One has done great things for me, and holy is his name.</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">His mercy is for those who fear him from generation to generation.</span></p>
     </div>
     <aside class="notes">
       <table class="cue-table">
@@ -292,11 +298,11 @@
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy resp long">
       <div class="ref">The Magnificat · Luke 1:51–53</div>
-      <p class="l"><span class="lead-tag">Leader</span>He has shown strength with his arm; he has scattered the proud in the thoughts of their hearts.</p>
-      <p class="a"><span class="all-tag">All</span>He has brought down the powerful from their thrones,</p>
-      <p class="a"><span class="all-tag">All</span>and lifted up the lowly;</p>
-      <p class="l"><span class="lead-tag">Leader</span>he has filled the hungry with good things,</p>
-      <p class="a"><span class="all-tag">All</span>and sent the rich away empty.</p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">He has shown strength with his arm; he has scattered the proud in the thoughts of their hearts.</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">He has brought down the powerful from their thrones,</span></p>
+      <p class="a cont"><span class="all-tag">All</span><span class="t">and lifted up the lowly;</span></p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">he has filled the hungry with good things,</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">and sent the rich away empty.</span></p>
     </div>
     <aside class="notes">
       <table class="cue-table">
@@ -308,8 +314,8 @@
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy resp">
       <div class="ref">The Magnificat · Luke 1:54–55</div>
-      <p class="l"><span class="lead-tag">Leader</span>He has helped his servant Israel, in remembrance of his mercy,</p>
-      <p class="a"><span class="all-tag">All</span>according to the promise he made to our ancestors, to Abraham and to his descendants forever.</p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">He has helped his servant Israel, in remembrance of his mercy,</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">according to the promise he made to our ancestors, to Abraham and to his descendants forever.</span></p>
     </div>
     <aside class="notes">
       <table class="cue-table">
@@ -601,8 +607,8 @@
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy resp long">
       <div class="ref">From the Akathist to St. Nicholas · Orthodox</div>
-      <p class="l"><span class="lead-tag">Leader</span>O champion wonderworker and superb servant of Christ, thou who pourest out for all the world the most precious myrrh of mercy and an inexhaustible sea of miracles, I praise thee with love, O Saint Nicholas; and as thou art one having boldness toward the Lord, from all dangers do thou deliver us, that we may cry to thee:</p>
-      <p class="a"><span class="all-tag">All</span>Rejoice, O Nicholas, Great Wonderworker!</p>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">O champion wonderworker and superb servant of Christ, thou who pourest out for all the world the most precious myrrh of mercy and an inexhaustible sea of miracles, I praise thee with love, O Saint Nicholas; and as thou art one having boldness toward the Lord, from all dangers do thou deliver us, that we may cry to thee:</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">Rejoice, O Nicholas, Great Wonderworker!</span></p>
     </div>
     <aside class="notes">
       <table class="cue-table">
@@ -615,12 +621,12 @@
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy resp">
       <div class="ref">From the Akathist to St. Nicholas · Orthodox</div>
-      <p class="l"><span class="lead-tag">Leader</span>Rejoice, seeker of those in need.<br>
+      <p class="l"><span class="lead-tag">Leader</span><span class="t">Rejoice, seeker of those in need.<br>
       Rejoice, blameless provider for the three maidens.<br>
       Rejoice, hope of the hopeless.<br>
       Rejoice, strong uplifting of the fallen.<br>
-      Rejoice, for through thee lamentation is banished.</p>
-      <p class="a"><span class="all-tag">All</span>Rejoice, O Nicholas, Great Wonderworker!</p>
+      Rejoice, for through thee lamentation is banished.</span></p>
+      <p class="a"><span class="all-tag">All</span><span class="t">Rejoice, O Nicholas, Great Wonderworker!</span></p>
     </div>
     <aside class="notes">
       <table class="cue-table">
