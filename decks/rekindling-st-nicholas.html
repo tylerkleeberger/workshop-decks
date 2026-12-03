@@ -248,6 +248,21 @@
   table.timeline tr.hide { visibility: hidden; }
   table.timeline tr.dim td { opacity: .35; }
   table.timeline tr.now td:last-child { color: #fff3d6; }
+
+  /* ===== v3 ===== */
+  .liturgy.short { max-width: 92vw; width: auto; margin: 0 auto; }
+  .liturgy.short p { font-size: clamp(1.9rem, 3.25vw, 4rem); line-height: 1.34; }
+  .liturgy.resp.short p { font-size: clamp(1.8rem, 3.1vw, 3.8rem); }
+  .slide .pull-quote { font-size: clamp(3rem, 5.8vw, 6.4rem); max-width: 22ch; line-height: 1.25; }
+  .slide .pull-quote .citation { font-size: .32em; }
+  table.timeline td { font-size: clamp(1.8rem, 3.3vw, 3.8rem); padding: 1vh 1.8vw; }
+  .tl-label { font-size: clamp(1rem, 1.5vw, 1.5rem); margin-bottom: 3vh; }
+  .presenter-notes ul.n { margin: 0 0 .8rem 0; padding-left: 1.1rem; font-family: var(--sans); font-size: .95rem; line-height: 1.45; }
+  .presenter-notes ul.n > li { margin: .45rem 0; }
+  .presenter-notes ul.n b { color: var(--accent); font-weight: 600; }
+  .presenter-notes ul.n ul { padding-left: 1.1rem; margin: .2rem 0 .3rem; list-style: disc; }
+  .presenter-notes ul.n ul li { margin: .12rem 0; color: #e8dfc8; }
+  .presenter-notes em { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -255,44 +270,94 @@
 <main class="deck" id="deck">
 
   <!-- ===================== GATHERING ===================== -->
+  <!-- ===================== GATHERING ===================== -->
   <section class="slide active cover-slide" data-pattern="title">
     <img src="../assets/st-nicholas-2026/cover.png" alt="Rekindling the Feast of St. Nicholas">
     <aside class="notes">
       <span class="label">Gathering · 8:30–8:38</span>
-      <table class="cue-table">
-        <tr><td class="cue">Audio</td><td class="detail">Good King Wenceslas as people arrive</td></tr>
-        <tr><td class="cue">Song context</td><td class="detail">J. M. Neale, 1853 · Wenceslas, 10th-c. duke of Bohemia · goes out in the snow on the feast after Christmas with food and firewood for a poor man · a ruler going down to the poor</td></tr>
-        <tr><td class="cue">Welcome</td><td class="detail">Dec 6 = his actual feast day · gifts belonged to this day until the Reformation · this morning: old prayers, a few readings, conversation</td></tr>
-        <tr><td class="cue">Through-line</td><td class="detail">Christmas is God making things good again <span class="arrow">→</span> Magnificat = the standard <span class="arrow">→</span> Nicholas = the standard in a person <span class="arrow">→</span> we turned him into the Magnificat backwards <span class="arrow">→</span> celebrating him brings him back</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Audio:</b> Good King Wenceslas as people arrive</li>
+        <li><b>The song</b>
+          <ul>
+            <li>J. M. Neale, 1853</li>
+            <li>Wenceslas = 10th-century duke of Bohemia</li>
+            <li>Goes out in the snow on the feast after Christmas</li>
+            <li>Carries food and firewood to a poor man himself</li>
+            <li>A ruler going down to the poor: a Nicholas-shaped story</li>
+          </ul>
+        </li>
+        <li><b>Welcome</b>
+          <ul>
+            <li>Dec 6 = his actual feast day</li>
+            <li>Gifts belonged to this day until the Reformation</li>
+            <li>This morning: old prayers, readings, conversation</li>
+          </ul>
+        </li>
+        <li><b>The through-line</b>
+          <ul>
+            <li>Incarnation = God reversing the world toward the Kingdom</li>
+            <li>Making things good again</li>
+            <li>The Magnificat sings the reversal</li>
+            <li>Nicholas lives it</li>
+            <li>We reversed him back: from bishop to mascot</li>
+            <li>Celebrating him is how we bring him back</li>
+          </ul>
+        </li>
+      </ul>
       <span class="label">Story · who he was</span>
-      <table class="cue-table">
-        <tr><td class="cue">Born</td><td class="detail">Patara, Lycia (southern Turkey), c. 270 · only child of wealthy Christian parents</td></tr>
-        <tr><td class="cue">Orphaned</td><td class="detail">Parents die in an epidemic · he gives the inheritance away to the poor</td></tr>
-        <tr><td class="cue">Childhood legends</td><td class="detail">Stood up in his first bath · as a baby nursed only once on Wednesdays and Fridays, the fast days <em>(legend)</em></td></tr>
-        <tr><td class="cue">Made bishop</td><td class="detail">Bishops of Lycia gather to choose Myra's bishop · one dreams: the first man through the church door at dawn, named Nicholas · young Nicholas walks in early to pray · made bishop on the spot <em>(legend)</em></td></tr>
-        <tr><td class="cue">Prison</td><td class="detail">Jailed under Diocletian's persecution · freed under Constantine</td></tr>
-        <tr><td class="cue">Died</td><td class="detail">Myra, December 6, c. 343</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Born</b> c. 270 in Patara, a port town in Lycia (southern Turkey)</li>
+        <li><b>Only child</b> of wealthy Christian parents</li>
+        <li><b>Orphaned young</b>: both parents die in an epidemic</li>
+        <li><b>The inheritance</b>: he gives it away to the poor</li>
+        <li><b>Legends of his childhood</b> <em>(legend)</em>
+          <ul>
+            <li>Stood up on his own in his first bath</li>
+            <li>As a baby, nursed only once on Wednesdays and Fridays, the fast days</li>
+          </ul>
+        </li>
+        <li><b>Made bishop of Myra</b> <em>(legend)</em>
+          <ul>
+            <li>The bishop of Myra dies</li>
+            <li>The bishops of the region gather and can't agree</li>
+            <li>One of them hears in prayer: the first man through the church door at dawn, named Nicholas</li>
+            <li>Young Nicholas comes early to pray</li>
+            <li>They ask his name · made bishop on the spot</li>
+          </ul>
+        </li>
+        <li><b>Prison</b>: jailed under Emperor Diocletian's persecution · freed under Constantine</li>
+        <li><b>Died</b>: Myra, December 6, around 343</li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy">
-      <div class="ref">Troparion of St. Nicholas · Orthodox, Tone 4 · <span class="all-tag">All</span></div>
-      <p>The truth of things revealed you to your flock as a rule of faith,<br>
-      a model of meekness, and a teacher of temperance.<br>
+    <div class="liturgy short">
+      <div class="ref">Troparion of St. Nicholas · Orthodox, Tone 4</div>
+      <p>The truth of things revealed you to your flock<br>
+      as a rule of faith, a model of meekness,<br>
+      and a teacher of temperance.<br>
       Through humility, you attained the heights;<br>
       and through poverty, riches.<br>
       O Father and Hierarch Nicholas, intercede with Christ God<br>
       that our souls may be saved.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">A troparion = the short hymn Orthodox churches sing for a saint on their day · sung for Nicholas every Dec 6</td></tr>
-        <tr><td class="cue">Listen for</td><td class="detail">“rule of faith” · “humility… heights · poverty… riches”</td></tr>
-        <tr><td class="cue">Do</td><td class="detail">Read together</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>A troparion = the short hymn Orthodox churches sing for a saint on their day</li>
+            <li>This one is sung for Nicholas every December 6</li>
+          </ul>
+        </li>
+        <li><b>Listen for</b>
+          <ul>
+            <li>“a rule of faith”</li>
+            <li>“through humility, the heights · through poverty, riches” (the reversal)</li>
+          </ul>
+        </li>
+        <li><b>Do:</b> you read it</li>
+      </ul>
     </aside>
   </section>
 
@@ -302,30 +367,56 @@
     <h2>The Standard</h2></div><img class="sec-art" src="../assets/st-nicholas-2026/myra.png" alt="">
     <aside class="notes">
       <span class="label">The standard · 8:38–8:53</span>
-      <table class="cue-table">
-        <tr><td class="cue">Core idea</td><td class="detail">The Magnificat is the measuring stick for Christmas · not “be nice” · who goes down, who goes up, who gets fed, who leaves empty</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Core idea</b>
+          <ul>
+            <li>The Magnificat is the standard for Christmas</li>
+            <li>It sings the reversal: God turning the world right side up</li>
+            <li>Incarnation is that reversal starting in a body</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy">
-      <div class="ref">Antiphon before the Magnificat · Feast of St. Nicholas · <span class="lead-tag">Leader</span></div>
+    <div class="liturgy short">
+      <div class="ref">Antiphon before the Magnificat · Feast of St. Nicholas</div>
       <p>O the goodness of Christ, worthy of all praise,<br>
       who makes known far and wide the merits of his servant Nicholas:<br>
       for from his tomb flows oil that heals all who are weak.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">Medieval Western church · sung right before the Magnificat at evening prayer on his feast</td></tr>
-        <tr><td class="cue">The oil</td><td class="detail">Fragrant liquid (“manna”) still collected from his bones · first at Myra · now at Bari, Italy, every May 9</td></tr>
-        <tr><td class="cue">Set up</td><td class="detail">Boy bishop: for centuries Dec 6 a child was made bishop until Dec 28 · at “brought down the powerful” the bishop left his chair · at “lifted up the lowly” the boy sat · Henry VIII banned it (1541) · “we're going to do that”</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>Medieval Western church</li>
+            <li>Sung right before the Magnificat at evening prayer on his feast</li>
+          </ul>
+        </li>
+        <li><b>The oil</b>
+          <ul>
+            <li>A fragrant liquid (“manna”) collected from his bones</li>
+            <li>First at Myra · now at Bari, Italy</li>
+            <li>Still drawn out every year</li>
+          </ul>
+        </li>
+        <li><b>Set up the boy bishop</b>
+          <ul>
+            <li>For centuries, on Dec 6 a child was made bishop until Dec 28</li>
+            <li>At “brought down the powerful” the bishop left his chair</li>
+            <li>At “lifted up the lowly” the boy sat in it</li>
+            <li>The church acted out the reversal</li>
+            <li>Henry VIII banned it (1541)</li>
+            <li>“We're going to do that”</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy resp long">
+    <div class="liturgy resp">
       <div class="ref">The Magnificat · Luke 1:46–50</div>
       <p class="l"><span class="lead-tag">Leader</span><span class="t">My soul magnifies the Lord, and my spirit rejoices in God my Savior,</span></p>
       <p class="a"><span class="all-tag">All</span><span class="t">for he has looked with favor on the lowliness of his servant.</span></p>
@@ -333,15 +424,26 @@
       <p class="a"><span class="all-tag">All</span><span class="t">His mercy is for those who fear him from generation to generation.</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">Mary's song · sung every evening in the Western church for over a thousand years</td></tr>
-        <tr><td class="cue">Do</td><td class="detail">Responsive · kid ready by the chair</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>Mary's song, Luke 1</li>
+            <li>The fixed song of evening prayer in the Western church</li>
+            <li>Catholic Vespers and Anglican Evensong sing it every evening, and have for over a thousand years</li>
+          </ul>
+        </li>
+        <li><b>Do</b>
+          <ul>
+            <li>Responsive</li>
+            <li>A kid ready by your chair</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy resp long">
+    <div class="liturgy resp">
       <div class="ref">The Magnificat · Luke 1:51–53</div>
       <p class="l"><span class="lead-tag">Leader</span><span class="t">He has shown strength with his arm; he has scattered the proud in the thoughts of their hearts.</span></p>
       <p class="a"><span class="all-tag">All</span><span class="t">He has brought down the powerful from their thrones,</span></p>
@@ -350,9 +452,14 @@
       <p class="a"><span class="all-tag">All</span><span class="t">and sent the rich away empty.</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Chair</td><td class="detail"><strong>“brought down the powerful”</strong> <span class="arrow">→</span> stand, leave the chair · <strong>“lifted up the lowly”</strong> <span class="arrow">→</span> kid sits</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Chair</b>
+          <ul>
+            <li>“brought down the powerful” → stand, leave the chair</li>
+            <li>“lifted up the lowly” → kid sits</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -363,9 +470,15 @@
       <p class="a"><span class="all-tag">All</span><span class="t">according to the promise he made to our ancestors, to Abraham and to his descendants forever.</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">After</td><td class="detail">Name what just happened with the chair · the church acted out the Magnificat on this day</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>After</b>
+          <ul>
+            <li>Name what just happened with the chair</li>
+            <li>The church acted out the reversal on this day for centuries</li>
+            <li>The Magnificat isn't a sweet song · it's God reversing the world toward the Kingdom</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -373,31 +486,68 @@
     <p class="word">κανών</p>
     <p class="question">“a rule of faith”</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Point</td><td class="detail">Troparion's word = <em>kanon</em> · a measuring rule, a straight edge</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">The church didn't remember a nice man · it held him up as the ruler you measure faith against</td></tr>
-        <tr><td class="cue">Connect</td><td class="detail">“Humility… heights · poverty… riches” = the Magnificat in one line</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>The word</b>
+          <ul>
+            <li>Troparion's word = <em>kanon</em></li>
+            <li>A measuring rule, a straight edge</li>
+          </ul>
+        </li>
+        <li><b>The point</b>
+          <ul>
+            <li>The church didn't remember a nice man</li>
+            <li>It held him up as the ruler you measure faith against</li>
+          </ul>
+        </li>
+        <li><b>The connection</b>
+          <ul>
+            <li>“Humility → the heights · poverty → riches”</li>
+            <li>= the Magnificat's reversal in one line</li>
+            <li>Mary sings the reversal · Nicholas lives it</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="source">
     <p class="pull-quote">What happened in the body of Mary will happen in everyone who receives the life of God.<span class="citation">Gregory of Nyssa · 4th century</span></p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Point</td><td class="detail">Gregory = a bishop in the same century and region as Nicholas</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Mary sings the reversal <span class="arrow">→</span> Nicholas lives it <span class="arrow">→</span> it passes to us</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Who</b>
+          <ul>
+            <li>Gregory of Nyssa</li>
+            <li>A bishop in the same century and region as Nicholas</li>
+          </ul>
+        </li>
+        <li><b>The point</b>
+          <ul>
+            <li>Incarnation doesn't stop at Bethlehem</li>
+            <li>Mary carries the reversal into the world</li>
+            <li>Nicholas carries it after her</li>
+            <li>It passes to us</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="anchor">
     <div class="q-label">The Standard · Question</div><div class="q-mark">“</div><p class="question q">If the Magnificat is the test, what in our Christmas fails it?</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Ask</td><td class="detail">Open floor · let it sit</td></tr>
-        <tr><td class="cue">Next</td><td class="detail">A standard needs a method · how did Nicholas actually live it?</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Ask</b>
+          <ul>
+            <li>Open floor · let it sit</li>
+          </ul>
+        </li>
+        <li><b>Next</b>
+          <ul>
+            <li>A standard needs a method</li>
+            <li>How did Nicholas actually live the reversal?</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -408,9 +558,15 @@
     <p class="subtitle">Protecting peace</p></div><img class="sec-art" src="../assets/st-nicholas-2026/myra.png" alt="">
     <aside class="notes">
       <span class="label">The how · 8:53–9:13</span>
-      <table class="cue-table">
-        <tr><td class="cue">Core idea</td><td class="detail">Peace isn't calm or quiet · peace (shalom) = the weak being safe · his gifts were meant to bring shalom, not comfort</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Core idea</b>
+          <ul>
+            <li>Peace isn't calm or quiet</li>
+            <li>Peace (shalom) = the weak being safe, things made good again</li>
+            <li>Nicholas's gifts were meant to bring shalom, not comfort</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -420,16 +576,28 @@
       <p>Then King Nebuchadnezzar was astonished and rose up quickly. He said to his counselors, “Was it not three men that we threw bound into the fire?” They answered the king, “True, O king.” He replied, “But I see four men unbound, walking in the middle of the fire, and they are not hurt; and the fourth has the appearance of a god.”</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">Three young men thrown into the furnace for refusing to bow to the king's golden statue · then the king looks in</td></tr>
-        <tr><td class="cue">Lantern</td><td class="detail">Your lantern metaphor here</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">God doesn't put the fire out from a distance · God gets in it with the condemned · incarnation = the fourth man in the furnace</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>Three young men refuse to bow to the king's golden statue</li>
+            <li>Thrown into the furnace</li>
+            <li>Then the king looks in</li>
+          </ul>
+        </li>
+        <li><b>Lantern</b>: your lantern metaphor here</li>
+        <li><b>The point</b>
+          <ul>
+            <li>God doesn't put the fire out from a distance</li>
+            <li>God gets in it with the condemned</li>
+            <li>Incarnation = the fourth man in the furnace</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy">
+    <div class="liturgy short">
       <div class="ref">Kontakion of St. Nicholas · Orthodox, Tone 3 · <span class="all-tag">All</span><span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-sword.png" alt=""></span></div>
       <p>You were shown forth in Myra as an officiant of the sacred rites,<br>
       for you fulfilled the Gospel of Christ, O Venerable Nicholas,<br>
@@ -438,54 +606,148 @@
       Therefore, you were sanctified as a great initiate of God's grace.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">Second hymn Orthodox churches sing for him on Dec 6 · remembers the oldest story told about him (written c. 400)</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>The second hymn Orthodox churches sing for him on Dec 6</li>
+            <li>It remembers the oldest story told about him, written down around 400</li>
+          </ul>
+        </li>
+        <li><b>Do:</b> read together</li>
+      </ul>
       <span class="label">Story · the three innocents (oldest story)</span>
-      <table class="cue-table">
-        <tr><td class="cue">Set</td><td class="detail">Imperial troops stop at Myra · riots in the market · Nicholas goes down to calm it</td></tr>
-        <tr><td class="cue">News</td><td class="detail">Governor Eustathius, bribed, has condemned three innocent local men</td></tr>
-        <tr><td class="cue">Scene</td><td class="detail">Nicholas runs to the execution ground · three men kneeling, blindfolded · sword already raised</td></tr>
-        <tr><td class="cue">Act</td><td class="detail">He grabs the blade out of the executioner's hands · frees them · confronts the governor until he confesses</td></tr>
-        <tr><td class="cue">Sequel</td><td class="detail">The three generals who watched (Nepotian, Ursus, Herpylion) are later framed in Constantinople and condemned · in prison they pray to “the God of Nicholas” · Nicholas appears to Emperor Constantine in a dream · they're freed</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>The setting</b>
+          <ul>
+            <li>Imperial troops land at Myra on their way to put down a revolt</li>
+            <li>Soldiers loot the market · riots break out</li>
+            <li>Nicholas goes down and calms it</li>
+          </ul>
+        </li>
+        <li><b>The news</b>
+          <ul>
+            <li>The governor, Eustathius, has been bribed</li>
+            <li>He's condemned three innocent local men to death</li>
+          </ul>
+        </li>
+        <li><b>The scene</b>
+          <ul>
+            <li>Nicholas runs to the execution ground</li>
+            <li>Three men kneeling, blindfolded</li>
+            <li>The executioner's sword already raised</li>
+          </ul>
+        </li>
+        <li><b>What he does</b>
+          <ul>
+            <li>Grabs the blade out of the executioner's hands</li>
+            <li>Unties the men</li>
+            <li>Goes after the governor until he confesses the bribe</li>
+          </ul>
+        </li>
+        <li><b>The sequel</b>
+          <ul>
+            <li>The three generals who watched: Nepotian, Ursus, Herpylion</li>
+            <li>Back in Constantinople they're framed by jealous officials and condemned</li>
+            <li>In prison they remember Myra and pray to “the God of Nicholas”</li>
+            <li>That night Nicholas appears to Emperor Constantine in a dream and warns him</li>
+            <li>The generals are freed</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy">
-      <div class="ref">Luke 6:20–21 · <span class="lead-tag">Reader 1</span></div>
+    <div class="liturgy short">
+      <div class="ref">Luke 6:20–21</div>
       <p>Blessed are you who are poor, for yours is the kingdom of God.<br>
       Blessed are you who are hungry now, for you will be filled.<br>
       Blessed are you who weep now, for you will laugh.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">The Gospel the Orthodox Church reads at his feast-day liturgy</td></tr>
-        <tr><td class="cue">Set up</td><td class="detail">Two kinds of weeping · two readers</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>The Gospel the Orthodox Church reads at his feast-day liturgy</li>
+          </ul>
+        </li>
+        <li><b>Set up</b>
+          <ul>
+            <li>Two kinds of weeping</li>
+            <li>The first: the poor and hungry, who weep now · God says they will laugh</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy long">
-      <div class="ref">Revelation 18:11–13 · <span class="lead-tag">Reader 2</span><span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-coins.png" alt=""></span></div>
+      <div class="ref">Revelation 18:11–13<span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-coins.png" alt=""></span></div>
       <p>And the merchants of the earth weep and mourn for her, since no one buys their cargo anymore, cargo of gold, silver, jewels and pearls, fine linen, purple, silk and scarlet… horses and chariots, slaves, <span class="gold">and human lives.</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">The fall of Babylon, the great trading city · kings, merchants and sailors all weep</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Luke: the poor weep now and will laugh · Rev 18: the merchants weep because the market collapsed</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Last item on the cargo list = human lives</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>The fall of Babylon, the great trading power</li>
+            <li>Kings, merchants and shipmasters all weep</li>
+          </ul>
+        </li>
+        <li><b>The second weeping</b>
+          <ul>
+            <li>These are the rich and powerful</li>
+            <li>They weep because they have something to lose when God's reign comes to earth</li>
+            <li>Not the same people as Luke's weeping</li>
+          </ul>
+        </li>
+        <li><b>The reversal</b>
+          <ul>
+            <li>Luke: the poor weep now, and will laugh</li>
+            <li>Rev 18: the powerful laugh now, and will weep</li>
+            <li>The same turn as the Magnificat</li>
+          </ul>
+        </li>
+        <li><b>The list</b>
+          <ul>
+            <li>The last item on the cargo list = human lives</li>
+            <li>That's what the system they mourn was trading in</li>
+          </ul>
+        </li>
+      </ul>
       <span class="label">Story · the dowry</span>
-      <table class="cue-table">
-        <tr><td class="cue">Set</td><td class="detail">A once-wealthy man in Patara loses everything · three daughters, no dowry · no marriage <span class="arrow">→</span> sold into prostitution or slavery</td></tr>
-        <tr><td class="cue">Night 1</td><td class="detail">Nicholas throws a bag of gold through the window · the oldest marries</td></tr>
-        <tr><td class="cue">Night 2</td><td class="detail">Again · the second marries</td></tr>
-        <tr><td class="cue">Night 3</td><td class="detail">The father waits up, catches him · Nicholas asks him to tell no one</td></tr>
-        <tr><td class="cue">Connect</td><td class="detail">The daughters were about to become the cargo · the gold took them off the list</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>The family</b>
+          <ul>
+            <li>A once-wealthy man in Patara loses everything</li>
+            <li>Three daughters · no money for a dowry</li>
+            <li>No dowry = no marriage</li>
+            <li>His plan: sell them into prostitution or slavery</li>
+          </ul>
+        </li>
+        <li><b>Night one</b>
+          <ul>
+            <li>Nicholas comes after dark</li>
+            <li>Throws a bag of gold through the open window</li>
+            <li>The oldest daughter marries</li>
+          </ul>
+        </li>
+        <li><b>Night two</b>: again · the second daughter marries</li>
+        <li><b>Night three</b>
+          <ul>
+            <li>The father waits up</li>
+            <li>Hears the gold land · runs out and catches him</li>
+            <li>Falls at his feet</li>
+            <li>Nicholas asks him to tell no one</li>
+          </ul>
+        </li>
+        <li><b>Why it matters</b>
+          <ul>
+            <li>The gift wasn't a treat · it kept three girls from being sold</li>
+            <li>Where the three gold balls in his pictures come from</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -495,27 +757,77 @@
       <p>To the Jews I became as a Jew, in order to win Jews. To those under the law I became as one under the law… To those outside the law I became as one outside the law… <span class="gold">To the weak I became weak, so that I might win the weak.</span> I have become all things to all people, that I might by all means save some.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Point</td><td class="detail">Look at the list · it never says “to the strong I became strong”</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Nicholas never had to go to the strong · he stood against them (the governor, the money that bought the execution)</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Look at the list</b>
+          <ul>
+            <li>Jews · those under the law · those outside the law · the weak</li>
+            <li>It never says “to the strong I became strong”</li>
+          </ul>
+        </li>
+        <li><b>The point</b>
+          <ul>
+            <li>Nicholas never had to go to the strong</li>
+            <li>He stood against them: the governor, the bribe, the sword</li>
+            <li>Protecting peace = standing with the weak</li>
+          </ul>
+        </li>
+      </ul>
       <span class="label">More stories · tell as time allows</span>
-      <table class="cue-table">
-        <tr><td class="cue">Grain</td><td class="detail">Famine in Myra · grain ships from Alexandria bound for the emperor in Constantinople anchor in the harbor · he asks each for 100 measures · sailors fear being short · he promises they won't be · they arrive at full weight · Myra eats for two years and has seed to plant</td></tr>
-        <tr><td class="cue">Storm</td><td class="detail">Sailors off Lycia in a storm cry to him · a figure appears on deck, takes the rigging, calms the sea, vanishes · in Myra they find him in church and recognize him <em>(legend)</em> · why he's patron of sailors</td></tr>
-        <tr><td class="cue">Artemis</td><td class="detail">Myra's great temple of Artemis · he tears it down <em>(from his Life)</em></td></tr>
-        <tr><td class="cue">Nicaea</td><td class="detail">Council of Nicaea, 325 · Arius argues Jesus is a created being · Nicholas crosses the room and slaps him · stripped of his bishop's vestments, jailed · that night Jesus and Mary appear and give them back <em>(legend)</em></td></tr>
-      </table>
+      <ul class="n">
+        <li><b>The grain ships</b>
+          <ul>
+            <li>Famine in Myra</li>
+            <li>Grain ships from Alexandria, bound for the emperor in Constantinople, anchor in the harbor</li>
+            <li>Nicholas asks each ship for 100 measures</li>
+            <li>The sailors refuse: the grain is weighed, they'll be punished if it's short</li>
+            <li>He promises they won't come up short</li>
+            <li>They give it · arrive at full weight</li>
+            <li>Myra eats for two years and has seed to plant</li>
+          </ul>
+        </li>
+        <li><b>The storm</b> <em>(legend)</em>
+          <ul>
+            <li>Sailors off Lycia caught in a storm, about to sink</li>
+            <li>They cry out to Nicholas</li>
+            <li>A man appears on deck, works the rigging, calms the sea, vanishes</li>
+            <li>In Myra they go to church and recognize the bishop as the man</li>
+            <li>Why he's patron saint of sailors</li>
+          </ul>
+        </li>
+        <li><b>The temple of Artemis</b>
+          <ul>
+            <li>Myra's great temple of Artemis</li>
+            <li>His Life says he tore it down</li>
+          </ul>
+        </li>
+        <li><b>Nicaea</b> <em>(legend)</em>
+          <ul>
+            <li>Council of Nicaea, 325</li>
+            <li>Arius argues that Jesus was a created being, not God</li>
+            <li>Nicholas crosses the room and slaps him</li>
+            <li>Stripped of his bishop's vestments, jailed</li>
+            <li>That night Jesus and Mary appear and hand them back</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="anchor">
     <div class="q-label">The How · Question</div><div class="q-mark">“</div><p class="question q">In December, whose weeping do we answer?</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Ask</td><td class="detail">Pairs first, then floor</td></tr>
-        <tr><td class="cue">Next</td><td class="detail">So how did the man who grabbed the sword end up selling soda?</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Ask</b>
+          <ul>
+            <li>Pairs first, then floor</li>
+          </ul>
+        </li>
+        <li><b>Next</b>
+          <ul>
+            <li>So how did the man who grabbed the sword become the face of the shopping season?</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -525,9 +837,16 @@
     <h2>From Myra to Macy's</h2></div><img class="sec-art macys" src="../assets/st-nicholas-2026/macys.png" alt="">
     <aside class="notes">
       <span class="label">The drift · 9:13–9:25</span>
-      <table class="cue-table">
-        <tr><td class="cue">Core idea</td><td class="detail">Santa is the Magnificat backwards · the houses that already have the most get the most toys</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Core idea</b>
+          <ul>
+            <li>We reversed the reversal</li>
+            <li>Santa is the Magnificat backwards</li>
+            <li>He reflects what our culture wants: luxury, accumulation, affluence</li>
+            <li>And he removed everything hard about Nicholas</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -537,10 +856,15 @@
       <p class="big">He has filled the hungry with good things,<br>and sent the rich away empty.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Do</td><td class="detail">Put the real line back up · read it once</td></tr>
-        <tr><td class="cue">Next</td><td class="detail">Click <span class="arrow">→</span> it flips · say nothing, let them notice</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Do</b>
+          <ul>
+            <li>Put the real line back up</li>
+            <li>Read it once</li>
+            <li>Click → it flips · say nothing, let them notice</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -550,65 +874,125 @@
       <p class="reversed">He has filled the <span class="gold">rich</span> with good things,<br>and sent the <span class="gold">hungry</span> away empty.</p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Do</td><td class="detail">Pause · let them see it</td></tr>
-        <tr><td class="cue">Then</td><td class="detail">“That's the Magnificat backwards. That's also how Santa works.”</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Do</b>: pause · let them see it</li>
+        <li><b>Then</b>
+          <ul>
+            <li>That's the Magnificat backwards</li>
+            <li>That's how Santa's Christmas works</li>
+            <li>The houses that already have the most get the most</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="timeline">
-    <div class="tl-wrap"><div class="tl-label">Myra</div>
-    <table class="timeline"><tr class="now"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="now"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="now"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="hide"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="hide"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="hide"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="hide"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="hide"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="hide"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
+    <div class="tl-wrap"><div class="tl-label">The Saint</div>
+    <table class="timeline"><tr class="now"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="now"><td>1087</td><td>Merchants and sailors from Bari carry off his bones</td></tr><tr class="now"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr></table></div>
     <aside class="notes">
-      <table class="cue-table"><tr><td class="cue">Bari</td><td class="detail">1087 · 62 sailors and merchants from Bari land at Myra, break open the tomb, sail the bones home · arrive May 9 · his bones were taken by merchants</td></tr><tr><td class="cue">Reformation</td><td class="detail">Saints' days downplayed · gift-bringer shifts to the Christ Child on Christmas Eve · Dutch keep Sinterklaas</td></tr><tr><td class="cue">Face</td><td class="detail">Facial anthropologist Caroline Wilkinson rebuilt his face from 1950s measurements of his skull: a badly broken nose</td></tr></table>
+      <ul class="n"><li><b>Bari</b><ul><li>1087: sailors and merchants from Bari land at Myra</li><li>Break open the tomb, sail the bones home</li><li>Arrive May 9 · his relics are still there</li></ul></li><li><b>Reformation</b><ul><li>Saints’ days downplayed</li><li>Gift-bringer shifts to the Christ Child on Christmas Eve</li><li>The Dutch keep Sinterklaas on Dec 6</li></ul></li><li><b>His face</b><ul><li>Facial anthropologist Caroline Wilkinson rebuilt his face from 1950s measurements of his skull</li><li>A badly broken nose</li></ul></li></ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="timeline">
     <div class="tl-wrap"><div class="tl-label">New York</div>
-    <table class="timeline"><tr class="dim"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="dim"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="dim"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="now"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="now"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="now"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="hide"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="hide"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="hide"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
+    <table class="timeline"><tr class="now"><td>1773</td><td>Dutch New Yorkers mark St. Nicholas Day</td></tr><tr class="now"><td>1809</td><td>Washington Irving’s jolly Dutch St. Nicholas</td></tr><tr class="now"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="now"><td>1863</td><td>Thomas Nast draws Santa for Harper’s Weekly</td></tr></table></div>
     <aside class="notes">
-      <table class="cue-table"><tr><td class="cue">New York</td><td class="detail">Dutch Sinterklaas in New Amsterdam · Pintard and the New-York Historical Society push him (1804–1810) · Irving's satire (1809)</td></tr><tr><td class="cue">Poems</td><td class="detail">1821 <em>The Children's Friend</em> = first reindeer · 1823 Moore's poem moves him to Christmas Eve, stockings, the chimney</td></tr></table>
+      <ul class="n"><li><b>Before</b><ul><li>1644: Puritans in England turn Christmas into a fast day</li><li>Early America has little Christmas at all</li></ul></li><li><b>The Dutch</b><ul><li>Bring Sinterklaas to New Amsterdam</li><li>1773: New York papers report celebrations of “St. A Claus”</li></ul></li><li><b>The poems</b><ul><li>1809: Irving’s satire makes him a jolly Dutchman</li><li>1821: The Children’s Friend adds the first reindeer</li><li>1823: Moore’s poem moves him to Christmas Eve, the chimney, the stockings</li></ul></li><li><b>The image</b><ul><li>Nast’s drawings give him the round belly, the workshop, the list of good and bad children</li></ul></li></ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="timeline">
     <div class="tl-wrap"><div class="tl-label">The Store</div>
-    <table class="timeline"><tr class="dim"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="dim"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="dim"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="dim"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="dim"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="dim"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="now"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="now"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="now"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
+    <table class="timeline"><tr class="now"><td>1840s</td><td>Stores advertise Christmas sales with life-size Santas</td></tr><tr class="now"><td>1920s</td><td>A store Santa becomes standard</td></tr><tr class="now"><td>1924</td><td>Macy’s parade ends with Santa</td></tr><tr class="now"><td>1931</td><td>Coca-Cola’s Santa</td></tr></table></div>
     <aside class="notes">
-      <table class="cue-table"><tr><td class="cue">Stores</td><td class="detail">1840s stores advertise holiday sales, life-size Santas, then live ones</td></tr><tr><td class="cue">Macy's</td><td class="detail">1924 Thanksgiving parade ends with Santa · 1926 Macy's teams with a reindeer-meat salesman for a live display</td></tr><tr><td class="cue">Coke</td><td class="detail">Haddon Sundblom paints Santa for Coca-Cola ads (1931) · the red suit was already around; Coke made it the standard image</td></tr><tr><td class="cue">Rudolph</td><td class="detail">1939 Montgomery Ward coloring-book giveaway to bring families into stores · almost named Rollo</td></tr></table>
+      <ul class="n"><li><b>Stores</b><ul><li>Industry makes luxuries affordable</li><li>The general store becomes the department store</li><li>1840s: holiday sales, life-size Santas, then live ones</li></ul></li><li><b>Macy’s</b><ul><li>1924: the Thanksgiving parade ends with Santa</li><li>1926: Macy’s teams with a reindeer-meat salesman for a live display</li></ul></li><li><b>Coke</b><ul><li>1931: Haddon Sundblom paints Santa for Coca-Cola ads</li><li>The red suit already existed · Coke made it the standard image</li></ul></li></ul>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="timeline">
+    <div class="tl-wrap"><div class="tl-label">The Song</div>
+    <table class="timeline"><tr class="now"><td>1934</td><td>“Santa Claus Is Coming to Town”: the list, naughty or nice</td></tr><tr class="now"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr><tr class="now"><td>1940s</td><td>Christmas songs flood the radio</td></tr></table></div>
+    <aside class="notes">
+      <ul class="n"><li><b>The list</b><ul><li>1934: Santa now keeps score</li><li>Gifts as reward for the good</li></ul></li><li><b>Rudolph</b><ul><li>1939: a Montgomery Ward coloring book to bring families into the store</li><li>Almost named Rollo</li></ul></li><li><b>The songs</b><ul><li>The 1940s turn Santa into a radio staple</li><li>The image is set: a shopping season with a mascot</li></ul></li><li><b>Your line</b><ul><li>“Not out of sentimental fireside chats about a real narrative, but out of an attempt to make money”</li></ul></li></ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="anchor">
     <p class="question">From the bishop of Myra<br>to the mascot of Macy's.</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Point</td><td class="detail">Nicholas = patron saint of merchants and sailors · the same people weeping in Revelation 18</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">We made the protector of the cargo into the mascot of the people selling it</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>What Santa kept</b>
+          <ul>
+            <li>The gifts · the warmth · the nighttime visit</li>
+          </ul>
+        </li>
+        <li><b>What Santa removed</b>
+          <ul>
+            <li>The prison and the persecution</li>
+            <li>The bribed governor and the grabbed sword</li>
+            <li>The girls about to be sold</li>
+            <li>The famine and the hungry city</li>
+            <li>The poor at the center</li>
+          </ul>
+        </li>
+        <li><b>What Santa became</b>
+          <ul>
+            <li>A picture of comfortable affluence</li>
+            <li>Gifts as reward for the good (the list)</li>
+            <li>Gifts sized to what a family already has</li>
+            <li>A mascot for buying</li>
+          </ul>
+        </li>
+        <li><b>Your line</b>: “He would be pissed.”</li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="source">
     <p class="pull-quote">The myths of a culture tend to reflect the desires of a culture.</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Point</td><td class="detail">Santa shows what we want · comfortable affluence, a quaint morning, new stuff</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Not only culture's fault · the church does it with its saints, and with Jesus · keep the warmth, drop the danger</td></tr>
-        <tr><td class="cue">Point</td><td class="detail">Nicholas would probably be killed in our culture today</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>What Santa shows we want</b>
+          <ul>
+            <li>Luxury · accumulating stuff</li>
+            <li>Affluence on display</li>
+            <li>Power that rewards the “good” and passes over the rest</li>
+            <li>A quaint, comfortable morning</li>
+          </ul>
+        </li>
+        <li><b>The church's part</b>
+          <ul>
+            <li>Not only culture's fault</li>
+            <li>The church does this with its saints, and with Jesus</li>
+            <li>Keep the warmth, drop the danger</li>
+          </ul>
+        </li>
+        <li><b>The hard truth</b>
+          <ul>
+            <li>Nicholas would probably be killed in our culture today</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="anchor">
     <div class="q-label">From Myra to Macy's · Question</div><div class="q-mark">“</div><p class="question q">Santa gives the most to the kids who already have the most. Where does our church do the same?</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Ask</td><td class="detail">Open floor</td></tr>
-        <tr><td class="cue">Next</td><td class="detail">So we don't throw him out · we bring him back</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Ask</b>
+          <ul>
+            <li>The main conversation of the morning · give it room</li>
+          </ul>
+        </li>
+        <li><b>Next</b>
+          <ul>
+            <li>So we don't throw him out · we bring him back</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -618,33 +1002,80 @@
     <h2>Making Things<br>Good Again</h2></div><div class="sec-pair"><img src="../assets/st-nicholas-2026/macys.png" alt="" class="faded"><img src="../assets/st-nicholas-2026/myra.png" alt=""></div>
     <aside class="notes">
       <span class="label">Bring him back · 9:25–9:35</span>
-      <table class="cue-table">
-        <tr><td class="cue">Core idea</td><td class="detail">Nicholas is the example · the season tells his story · the traditions let us practice it</td></tr>
-        <tr><td class="cue">Connect</td><td class="detail">2019 village child: “Will there be a way to make life for everyone good again?” · the king: “Will you join me in making this kingdom good again?”</td></tr>
-      </table>
-      <span class="label">The shoes</span>
-      <table class="cue-table">
-        <tr><td class="cue">Custom</td><td class="detail">Night of Dec 5 · children in the Netherlands, Germany and beyond set out shoes · hay or a carrot for his horse</td></tr>
-        <tr><td class="cue">Legend</td><td class="detail">The dowry gold landed in shoes or stockings drying by the fire <em>(later addition; oldest Life has gold through a window)</em></td></tr>
-        <tr><td class="cue">History</td><td class="detail">Shoes came first · Moore's 1823 poem moved it to stockings and Christmas Eve</td></tr>
-        <tr><td class="cue">Meaning</td><td class="detail">You wake up to something good you didn't earn · then you put those same shoes on and walk out</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Core idea</b>
+          <ul>
+            <li>Making things good again = the reversal, carried by us</li>
+            <li>Nicholas is the example</li>
+            <li>The season tells his story</li>
+            <li>The traditions let us practice it</li>
+          </ul>
+        </li>
+        <li><b>Connection</b>
+          <ul>
+            <li>2019 village child: “Will there be a way to make life for everyone good again?”</li>
+            <li>The king: “Will you join me in making this kingdom good again?”</li>
+          </ul>
+        </li>
+      </ul>
+      <span class="label">The stockings and the shoes</span>
+      <ul class="n">
+        <li><b>The legend</b>
+          <ul>
+            <li>The dowry gold came through the window</li>
+            <li>It landed in stockings hung by the fire to dry</li>
+            <li>Some versions say shoes</li>
+            <li>The tellings disagree; nobody knows which came first</li>
+          </ul>
+        </li>
+        <li><b>The customs</b>
+          <ul>
+            <li>Europe: children set out shoes the night of Dec 5, with hay or a carrot for his horse</li>
+            <li>America: Moore's 1823 poem made it stockings, hung on Christmas Eve</li>
+          </ul>
+        </li>
+        <li><b>What it means</b>
+          <ul>
+            <li>You wake to something good you didn't earn</li>
+            <li>Then you put those same shoes on and walk out to make something good again</li>
+          </ul>
+        </li>
+      </ul>
       <span class="label">Stories · patron of children</span>
-      <table class="cue-table">
-        <tr><td class="cue">Three boys</td><td class="detail">Famine · a butcher lures three boys in, kills them, salts them in a barrel to sell as meat · Nicholas comes to the inn, names the crime, raises them alive <em>(medieval legend)</em></td></tr>
-        <tr><td class="cue">Basil</td><td class="detail">Boy from Myra kidnapped by raiders on Nicholas's feast · made the emir's cupbearer · a year later, on the feast, his parents pray · he's suddenly home, still holding the emir's cup <em>(legend)</em></td></tr>
-        <tr><td class="cue">Optional</td><td class="detail">What St. Nicholas Day looks like in your own house</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>The three boys</b> <em>(medieval legend)</em>
+          <ul>
+            <li>A famine</li>
+            <li>A butcher lures three boys into his shop</li>
+            <li>Kills them, salts them in a barrel to sell as meat</li>
+            <li>Nicholas stops at the inn, names the crime</li>
+            <li>Prays over the barrel · the boys climb out alive</li>
+          </ul>
+        </li>
+        <li><b>Basil</b> <em>(legend)</em>
+          <ul>
+            <li>A boy from Myra kidnapped by raiders on Nicholas's feast day</li>
+            <li>Made the cupbearer to a foreign ruler</li>
+            <li>A year later, on the feast, his parents pray to Nicholas</li>
+            <li>The boy is suddenly home, still holding the ruler's cup</li>
+          </ul>
+        </li>
+        <li><b>Optional</b>: what St. Nicholas Day looks like in your own house</li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <div class="q-label">Making Things Good Again · Question</div><div class="q-mark">“</div><p class="question q">What's one thing in your house or on your road that could be made good again before Christmas?</p>
+    <p class="question">What’s one thing in your house or on your road that could be made good again before Christmas?</p>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Ask</td><td class="detail">Let people name one</td></tr>
-        <tr><td class="cue">Next</td><td class="detail">Back to Mary's song</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Capstone</b>
+          <ul>
+            <li>Conversation is done · land it</li>
+            <li>Then play Canticle of the Turning</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -655,10 +1086,16 @@
     <p class="subtitle">Rory Cooney · the Magnificat</p></div>
     <aside class="notes">
       <span class="label">Response · 9:35–9:42</span>
-      <table class="cue-table">
-        <tr><td class="cue">Audio</td><td class="detail">Canticle of the Turning</td></tr>
-        <tr><td class="cue">Context</td><td class="detail">Rory Cooney, 1990 · the Magnificat set to an old Irish tune · we started with Mary's song, we end with it</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Audio</b>: Canticle of the Turning</li>
+        <li><b>Context</b>
+          <ul>
+            <li>Rory Cooney, 1990</li>
+            <li>The Magnificat set to an old Irish tune</li>
+            <li>We started with Mary's song · we end with it</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
@@ -669,15 +1106,21 @@
       <p class="a"><span class="all-tag">All</span><span class="t">Rejoice, O Nicholas, Great Wonderworker!</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">Akathist = Orthodox hymn of praise · means “not sitting” · prayed standing</td></tr>
-        <tr><td class="cue">Context</td><td class="detail">Orthodox ask the saints to pray for them, the way you'd ask a friend · we read it as they do</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>Akathist = an Orthodox hymn of praise</li>
+            <li>The word means “not sitting” · it's prayed standing</li>
+            <li>Orthodox ask the saints to pray for them, the way you'd ask a friend</li>
+            <li>We read it as they do</li>
+          </ul>
+        </li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy resp">
+    <div class="liturgy resp short">
       <div class="ref">From the Akathist to St. Nicholas · Orthodox</div>
       <p class="l"><span class="lead-tag">Leader</span><span class="t">Rejoice, seeker of those in need.<br>
       Rejoice, blameless provider for the three maidens.<br>
@@ -687,9 +1130,9 @@
       <p class="a"><span class="all-tag">All</span><span class="t">Rejoice, O Nicholas, Great Wonderworker!</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Do</td><td class="detail">Leader reads · all respond</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Do</b>: you read · all respond</li>
+      </ul>
     </aside>
   </section>
 
@@ -699,16 +1142,21 @@
       <p>Almighty God, in your love you gave your servant Nicholas of Myra a perpetual name for deeds of kindness both on land and sea: Grant, we pray, that your Church may never cease to work for the happiness of children, the safety of sailors, the relief of the poor, and the help of those tossed by tempests of doubt or grief; through Jesus Christ our Lord, who lives and reigns with you and the Holy Spirit, one God, for ever and ever. <span class="gold">Amen.</span></p>
     </div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">The prayer the Episcopal Church uses on his day · names who he's patron of: children, sailors, the poor</td></tr>
-        <tr><td class="cue">Do</td><td class="detail">Read together</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>
+          <ul>
+            <li>The prayer the Episcopal Church uses on his day</li>
+            <li>Names who he's patron of: children, sailors, the poor</li>
+          </ul>
+        </li>
+        <li><b>Do</b>: read together</li>
+      </ul>
     </aside>
   </section>
 
   <!-- ===================== SENDING ===================== -->
   <section class="slide" data-pattern="liturgy">
-    <div class="liturgy long">
+    <div class="liturgy short">
       <div class="ref">Blessing · Roman Missal, Feast of St. Nicholas</div>
       <p>We humbly implore your mercy, Lord:<br>
       protect us in all dangers<br>
@@ -720,19 +1168,20 @@
     </div>
     <aside class="notes">
       <span class="label">Sending · 9:42–9:45</span>
-      <table class="cue-table">
-        <tr><td class="cue">Context</td><td class="detail">The prayer Catholic churches pray at Mass on Dec 6</td></tr>
-        <tr><td class="cue">Then</td><td class="detail">On to the 10:00 service</td></tr>
-      </table>
+      <ul class="n">
+        <li><b>Context</b>: the prayer Catholic churches pray at Mass on Dec 6</li>
+        <li><b>Do</b>: you pray it over them</li>
+        <li><b>Then</b>: on to the 10:00 service</li>
+      </ul>
     </aside>
   </section>
 
   <section class="slide cover-slide" data-pattern="title">
     <img src="../assets/st-nicholas-2026/cover.png" alt="Rekindling the Feast of St. Nicholas">
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">End</td><td class="detail">Up as people head to the 10:00</td></tr>
-      </table>
+      <ul class="n">
+        <li>Up as people head to the 10:00</li>
+      </ul>
     </aside>
   </section>
 
