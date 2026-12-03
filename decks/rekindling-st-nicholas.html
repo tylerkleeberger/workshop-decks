@@ -203,6 +203,51 @@
   .liturgy.resp p .lead-tag, .liturgy.resp p .all-tag { position: static; justify-self: start; transform: translateY(-0.18em); }
   .liturgy.resp p.cont { margin-top: -0.55rem; }
   .liturgy.resp p.cont .all-tag { visibility: hidden; }
+
+  /* ===== v2: bigger, more dynamic ===== */
+  .slide.section.plain { justify-content: center; text-align: center; }
+  .slide.section.plain h2::after { margin: 2.4rem auto 0; }
+  .slide { padding: 5vh 6vw; }
+  .liturgy { max-width: 88vw; }
+  .liturgy .ref { font-size: clamp(.85rem, 1.15vw, 1.15rem); margin-bottom: 2.2vh; }
+  .liturgy p { font-size: clamp(1.9rem, 3.35vw, 3.6rem); line-height: 1.38; }
+  .liturgy.long p { font-size: clamp(1.6rem, 2.75vw, 3rem); line-height: 1.36; }
+  .liturgy p.big { font-size: clamp(2.4rem, 4.6vw, 5rem); line-height: 1.25; }
+  .liturgy.resp p { grid-template-columns: 7.5rem 1fr; }
+  .lead-tag, .all-tag { font-size: clamp(.7rem, 1vw, 1rem); }
+  .syms { margin-left: auto; display: flex; gap: .8rem; }
+  .syms .sym { width: clamp(56px, 5.2vw, 96px); height: auto; }
+
+  .slide.section { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; padding: 5vh 7vw; }
+  .slide.section .sec-text { flex: 1; }
+  .slide.section h2 { font-size: clamp(3.4rem, 7.5vw, 8rem); }
+  .slide.section h2::after { margin: 2.4rem 0 0; width: 120px; }
+  .slide.section .subtitle { font-size: clamp(1.8rem, 3.2vw, 3.2rem); font-style: italic; }
+  .slide.section .eyebrow { font-size: clamp(1rem, 1.6vw, 1.6rem); }
+  .sec-art { height: 78vh; width: auto; filter: drop-shadow(0 20px 60px rgba(0,0,0,.45)); }
+  .sec-art.macys { height: 82vh; }
+  .sec-pair { position: relative; height: 78vh; width: 46vw; }
+  .sec-pair img { position: absolute; height: 62vh; top: 50%; transform: translateY(-50%); }
+  .sec-pair img.faded { right: 0; opacity: .35; filter: grayscale(.5); }
+  .sec-pair img:not(.faded) { left: 0; filter: drop-shadow(0 20px 60px rgba(0,0,0,.5)); }
+
+  .slide .question { font-size: clamp(2.8rem, 5.8vw, 6rem); max-width: 22ch; }
+  .slide .question.q { position: relative; z-index: 1; }
+  .q-label { position: absolute; top: 6vh; left: 6vw; font-family: var(--sans); font-size: clamp(.8rem, 1.1vw, 1.1rem); letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
+  .q-mark { position: absolute; top: 4vh; left: 50%; transform: translateX(-50%); font-family: var(--serif); font-size: 42vh; line-height: 1; color: var(--accent); opacity: .12; }
+  .slide .word { font-size: clamp(6rem, 16vw, 15rem); }
+  .slide .pull-quote { font-size: clamp(2.4rem, 4.6vw, 4.8rem); max-width: 28ch; }
+
+  .flip { text-align: center; }
+  .flip .struck { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 2.2rem); color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(212,175,90,.7); margin-bottom: 4vh; opacity: .8; }
+  .slide .reversed { font-size: clamp(2.8rem, 5.4vw, 5.8rem); max-width: 24ch; margin: 0 auto; }
+
+  .tl-wrap { display: flex; flex-direction: column; align-items: center; }
+  .tl-label { font-family: var(--sans); font-size: clamp(.9rem, 1.2vw, 1.2rem); letter-spacing: .35em; text-transform: uppercase; color: var(--accent); margin-bottom: 2vh; }
+  table.timeline td { font-size: clamp(1.5rem, 2.7vw, 2.9rem); padding: .55vh 1.6vw; }
+  table.timeline tr.hide { visibility: hidden; }
+  table.timeline tr.dim td { opacity: .35; }
+  table.timeline tr.now td:last-child { color: #fff3d6; }
 </style>
 </head>
 <body>
@@ -253,8 +298,8 @@
 
   <!-- ===================== THE STANDARD ===================== -->
   <section class="slide section" data-pattern="section">
-    <div class="eyebrow">I</div>
-    <h2>The Standard</h2>
+    <div class="sec-text"><div class="eyebrow">I</div>
+    <h2>The Standard</h2></div><img class="sec-art" src="../assets/st-nicholas-2026/myra.png" alt="">
     <aside class="notes">
       <span class="label">The standard · 8:38–8:53</span>
       <table class="cue-table">
@@ -347,7 +392,7 @@
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <p class="question">If the Magnificat is the test, what in our Christmas fails it?</p>
+    <div class="q-label">The Standard · Question</div><div class="q-mark">“</div><p class="question q">If the Magnificat is the test, what in our Christmas fails it?</p>
     <aside class="notes">
       <table class="cue-table">
         <tr><td class="cue">Ask</td><td class="detail">Open floor · let it sit</td></tr>
@@ -358,9 +403,9 @@
 
   <!-- ===================== THE HOW ===================== -->
   <section class="slide section" data-pattern="section">
-    <div class="eyebrow">II</div>
+    <div class="sec-text"><div class="eyebrow">II</div>
     <h2>The How</h2>
-    <p class="subtitle">Protecting peace</p>
+    <p class="subtitle">Protecting peace</p></div><img class="sec-art" src="../assets/st-nicholas-2026/myra.png" alt="">
     <aside class="notes">
       <span class="label">The how · 8:53–9:13</span>
       <table class="cue-table">
@@ -385,7 +430,7 @@
 
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy">
-      <div class="ref">Kontakion of St. Nicholas · Orthodox, Tone 3 · <span class="all-tag">All</span></div>
+      <div class="ref">Kontakion of St. Nicholas · Orthodox, Tone 3 · <span class="all-tag">All</span><span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-sword.png" alt=""></span></div>
       <p>You were shown forth in Myra as an officiant of the sacred rites,<br>
       for you fulfilled the Gospel of Christ, O Venerable Nicholas,<br>
       by laying down your life for your people,<br>
@@ -424,7 +469,7 @@
 
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy long">
-      <div class="ref">Revelation 18:11–13 · <span class="lead-tag">Reader 2</span></div>
+      <div class="ref">Revelation 18:11–13 · <span class="lead-tag">Reader 2</span><span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-coins.png" alt=""></span></div>
       <p>And the merchants of the earth weep and mourn for her, since no one buys their cargo anymore, cargo of gold, silver, jewels and pearls, fine linen, purple, silk and scarlet… horses and chariots, slaves, <span class="gold">and human lives.</span></p>
     </div>
     <aside class="notes">
@@ -446,7 +491,7 @@
 
   <section class="slide" data-pattern="liturgy">
     <div class="liturgy long">
-      <div class="ref">1 Corinthians 9:20–22</div>
+      <div class="ref">1 Corinthians 9:20–22<span class="syms"><img class="sym" src="../assets/st-nicholas-2026/sym-wheat.png" alt=""><img class="sym" src="../assets/st-nicholas-2026/sym-ship.png" alt=""></span></div>
       <p>To the Jews I became as a Jew, in order to win Jews. To those under the law I became as one under the law… To those outside the law I became as one outside the law… <span class="gold">To the weak I became weak, so that I might win the weak.</span> I have become all things to all people, that I might by all means save some.</p>
     </div>
     <aside class="notes">
@@ -465,7 +510,7 @@
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <p class="question">In December, whose weeping do we answer?</p>
+    <div class="q-label">The How · Question</div><div class="q-mark">“</div><p class="question q">In December, whose weeping do we answer?</p>
     <aside class="notes">
       <table class="cue-table">
         <tr><td class="cue">Ask</td><td class="detail">Pairs first, then floor</td></tr>
@@ -476,8 +521,8 @@
 
   <!-- ===================== THE DRIFT ===================== -->
   <section class="slide section" data-pattern="section">
-    <div class="eyebrow">III</div>
-    <h2>From Myra to Macy's</h2>
+    <div class="sec-text"><div class="eyebrow">III</div>
+    <h2>From Myra to Macy's</h2></div><img class="sec-art macys" src="../assets/st-nicholas-2026/macys.png" alt="">
     <aside class="notes">
       <span class="label">The drift · 9:13–9:25</span>
       <table class="cue-table">
@@ -487,39 +532,52 @@
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <p class="reversed">He has filled the rich with good things,<br>and sent the hungry away empty.</p>
+    <div class="liturgy">
+      <div class="ref">The Magnificat · Luke 1:53</div>
+      <p class="big">He has filled the hungry with good things,<br>and sent the rich away empty.</p>
+    </div>
     <aside class="notes">
       <table class="cue-table">
-        <tr><td class="cue">Do</td><td class="detail">Put it up · say nothing · let them notice</td></tr>
+        <tr><td class="cue">Do</td><td class="detail">Put the real line back up · read it once</td></tr>
+        <tr><td class="cue">Next</td><td class="detail">Click <span class="arrow">→</span> it flips · say nothing, let them notice</td></tr>
+      </table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="anchor">
+    <div class="flip">
+      <p class="struck">He has filled the hungry with good things, and sent the rich away empty.</p>
+      <p class="reversed">He has filled the <span class="gold">rich</span> with good things,<br>and sent the <span class="gold">hungry</span> away empty.</p>
+    </div>
+    <aside class="notes">
+      <table class="cue-table">
+        <tr><td class="cue">Do</td><td class="detail">Pause · let them see it</td></tr>
         <tr><td class="cue">Then</td><td class="detail">“That's the Magnificat backwards. That's also how Santa works.”</td></tr>
       </table>
     </aside>
   </section>
 
   <section class="slide" data-pattern="timeline">
-    <table class="timeline">
-      <tr><td>343</td><td>Nicholas dies in Myra, December 6</td></tr>
-      <tr><td>1087</td><td>Sailors from Bari carry off his bones</td></tr>
-      <tr><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr>
-      <tr><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr>
-      <tr><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr>
-      <tr><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr>
-      <tr><td>1924</td><td>Macy's parade ends with Santa</td></tr>
-      <tr><td>1931</td><td>Coca-Cola's Santa</td></tr>
-      <tr><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr>
-    </table>
+    <div class="tl-wrap"><div class="tl-label">Myra</div>
+    <table class="timeline"><tr class="now"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="now"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="now"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="hide"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="hide"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="hide"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="hide"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="hide"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="hide"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
     <aside class="notes">
-      <table class="cue-table">
-        <tr><td class="cue">Bari</td><td class="detail">1087 · 62 sailors and merchants from Bari land at Myra, break open the tomb, sail the bones home · arrive May 9 · his bones were taken by merchants</td></tr>
-        <tr><td class="cue">Reformation</td><td class="detail">Saints' days downplayed · gift-bringer shifts to the Christ Child on Christmas Eve · Dutch keep Sinterklaas</td></tr>
-        <tr><td class="cue">New York</td><td class="detail">Dutch Sinterklaas in New Amsterdam · Pintard and the New-York Historical Society push him (1804–1810) · Irving's satire (1809)</td></tr>
-        <tr><td class="cue">Poems</td><td class="detail">1821 <em>The Children's Friend</em> = first reindeer · 1823 Moore's poem moves him to Christmas Eve, stockings, the chimney</td></tr>
-        <tr><td class="cue">Stores</td><td class="detail">1840s stores advertise holiday sales, life-size Santas, then live ones</td></tr>
-        <tr><td class="cue">Macy's</td><td class="detail">1924 Thanksgiving parade ends with Santa · 1926 Macy's teams with a reindeer-meat salesman for a live display</td></tr>
-        <tr><td class="cue">Coke</td><td class="detail">Haddon Sundblom paints Santa for Coca-Cola ads (1931) · the red suit was already around; Coke made it the standard image</td></tr>
-        <tr><td class="cue">Rudolph</td><td class="detail">1939 Montgomery Ward coloring-book giveaway to bring families into stores · almost named Rollo</td></tr>
-        <tr><td class="cue">Face</td><td class="detail">Facial anthropologist Caroline Wilkinson rebuilt his face from 1950s measurements of his skull: a badly broken nose</td></tr>
-      </table>
+      <table class="cue-table"><tr><td class="cue">Bari</td><td class="detail">1087 · 62 sailors and merchants from Bari land at Myra, break open the tomb, sail the bones home · arrive May 9 · his bones were taken by merchants</td></tr><tr><td class="cue">Reformation</td><td class="detail">Saints' days downplayed · gift-bringer shifts to the Christ Child on Christmas Eve · Dutch keep Sinterklaas</td></tr><tr><td class="cue">Face</td><td class="detail">Facial anthropologist Caroline Wilkinson rebuilt his face from 1950s measurements of his skull: a badly broken nose</td></tr></table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="timeline">
+    <div class="tl-wrap"><div class="tl-label">New York</div>
+    <table class="timeline"><tr class="dim"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="dim"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="dim"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="now"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="now"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="now"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="hide"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="hide"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="hide"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
+    <aside class="notes">
+      <table class="cue-table"><tr><td class="cue">New York</td><td class="detail">Dutch Sinterklaas in New Amsterdam · Pintard and the New-York Historical Society push him (1804–1810) · Irving's satire (1809)</td></tr><tr><td class="cue">Poems</td><td class="detail">1821 <em>The Children's Friend</em> = first reindeer · 1823 Moore's poem moves him to Christmas Eve, stockings, the chimney</td></tr></table>
+    </aside>
+  </section>
+
+  <section class="slide" data-pattern="timeline">
+    <div class="tl-wrap"><div class="tl-label">The Store</div>
+    <table class="timeline"><tr class="dim"><td>343</td><td>Nicholas dies in Myra, December 6</td></tr><tr class="dim"><td>1087</td><td>Sailors from Bari carry off his bones</td></tr><tr class="dim"><td>1500s</td><td>The Reformation moves gift-giving to Christmas</td></tr><tr class="dim"><td>1809</td><td>Washington Irving's jolly Dutch St. Nicholas</td></tr><tr class="dim"><td>1823</td><td>“’Twas the Night Before Christmas”</td></tr><tr class="dim"><td>1863</td><td>Thomas Nast draws Santa for Harper's Weekly</td></tr><tr class="now"><td>1924</td><td>Macy's parade ends with Santa</td></tr><tr class="now"><td>1931</td><td>Coca-Cola's Santa</td></tr><tr class="now"><td>1939</td><td>Montgomery Ward gives away Rudolph</td></tr></table></div>
+    <aside class="notes">
+      <table class="cue-table"><tr><td class="cue">Stores</td><td class="detail">1840s stores advertise holiday sales, life-size Santas, then live ones</td></tr><tr><td class="cue">Macy's</td><td class="detail">1924 Thanksgiving parade ends with Santa · 1926 Macy's teams with a reindeer-meat salesman for a live display</td></tr><tr><td class="cue">Coke</td><td class="detail">Haddon Sundblom paints Santa for Coca-Cola ads (1931) · the red suit was already around; Coke made it the standard image</td></tr><tr><td class="cue">Rudolph</td><td class="detail">1939 Montgomery Ward coloring-book giveaway to bring families into stores · almost named Rollo</td></tr></table>
     </aside>
   </section>
 
@@ -545,7 +603,7 @@
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <p class="question">Santa gives the most to the kids who already have the most. Where does our church do the same?</p>
+    <div class="q-label">From Myra to Macy's · Question</div><div class="q-mark">“</div><p class="question q">Santa gives the most to the kids who already have the most. Where does our church do the same?</p>
     <aside class="notes">
       <table class="cue-table">
         <tr><td class="cue">Ask</td><td class="detail">Open floor</td></tr>
@@ -556,8 +614,8 @@
 
   <!-- ===================== BRING HIM BACK ===================== -->
   <section class="slide section" data-pattern="section">
-    <div class="eyebrow">IV</div>
-    <h2>Making Things Good Again</h2>
+    <div class="sec-text"><div class="eyebrow">IV</div>
+    <h2>Making Things<br>Good Again</h2></div><div class="sec-pair"><img src="../assets/st-nicholas-2026/macys.png" alt="" class="faded"><img src="../assets/st-nicholas-2026/myra.png" alt=""></div>
     <aside class="notes">
       <span class="label">Bring him back · 9:25–9:35</span>
       <table class="cue-table">
@@ -581,7 +639,7 @@
   </section>
 
   <section class="slide" data-pattern="anchor">
-    <p class="question">What's one thing in your house or on your road that could be made good again before Christmas?</p>
+    <div class="q-label">Making Things Good Again · Question</div><div class="q-mark">“</div><p class="question q">What's one thing in your house or on your road that could be made good again before Christmas?</p>
     <aside class="notes">
       <table class="cue-table">
         <tr><td class="cue">Ask</td><td class="detail">Let people name one</td></tr>
@@ -591,10 +649,10 @@
   </section>
 
   <!-- ===================== RESPONSE ===================== -->
-  <section class="slide section" data-pattern="section">
-    <div class="eyebrow">Response</div>
+  <section class="slide section plain" data-pattern="section">
+    <div class="sec-text"><div class="eyebrow">Response</div>
     <h2>Canticle of the Turning</h2>
-    <p class="subtitle">Rory Cooney · the Magnificat</p>
+    <p class="subtitle">Rory Cooney · the Magnificat</p></div>
     <aside class="notes">
       <span class="label">Response · 9:35–9:42</span>
       <table class="cue-table">
@@ -906,7 +964,7 @@
   function openPresenter() {
     const url = new URL(window.location.href);
     url.searchParams.set('mode', 'presenter');
-    const win = window.open(url.toString(), 'wwjd-part2-presenter', 'width=1400,height=900');
+    const win = window.open(url.toString(), 'st-nicholas-presenter', 'width=1400,height=900');
     if (win) win.focus();
   }
 
